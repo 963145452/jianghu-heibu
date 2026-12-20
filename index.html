@@ -6,8 +6,8 @@
 <meta name="description" content="江湖黑簿，剑网3双梦历史ID交易风险档案。非官方、非营利，仅供风险参考。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>江湖黑簿 · 双梦ID风险档案</title>
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand" href="#top"><span class="seal">黑簿</span><span>江湖黑簿<small>双梦 ID 风险档案</small></span></a><nav aria-label="站点导航"><a href="#archive">风险查询</a><a href="#about">关于本站</a><a href="#appeal">申诉纠错</a></nav></div></header>
@@ -21,7 +21,8 @@
 <div class="sectionhead"><div><span class="eyebrow">风险档案</span><h2>查一查历史记录</h2></div><div class="count" id="count">正在读取档案…</div></div>
 <div class="filters"><label class="search">⌕ <input id="search" type="search" placeholder="输入游戏ID、档案编号或关键词" autocomplete="off" aria-label="搜索游戏ID、档案编号或关键词"></label><label><span class="sr">服务器</span><select id="server"><option value="">全部服务器</option></select></label><label><span class="sr">记录状态</span><select id="status"><option value="">全部状态</option><option>已审核</option><option>争议复核</option><option>争议解除</option></select></label><button id="reset" class="outline">重置</button></div>
 <div id="demo" class="demo" hidden>演示数据 · 以下标注「演示」的记录均为虚构示例，不对应真实玩家。</div>
-<div id="results" aria-live="polite" class="results"></div>
+<div id="results" aria-live="polite" class="results" tabindex="-1"></div>
+<nav id="pagination" class="pagination" aria-label="风险档案分页" hidden></nav>
 <p class="hint">未查到记录不代表交易安全。已收录也不代表当前持有者有过错。仅供历史风险参考。</p>
 </section>
 <section id="about" class="paper"><div class="sectionhead"><div><span class="eyebrow">本站立场</span><h2>关于江湖黑簿</h2></div></div>
