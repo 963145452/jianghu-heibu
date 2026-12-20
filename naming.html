@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>江湖黑簿 · 取名阁</title>
+<link rel="stylesheet" href="naming.css?v=1"></head><body><header><div class="brand"><a href="index.html#home">江湖黑簿</a> <small>· 取名阁</small></div><a class="preview" href="index.html#archive">返回风险查询 →</a></header><main>
+<div class="hero"><div><h1>取名阁</h1><p>挑一个喜欢的字，给自己取个江湖名字。</p></div><div class="count" id="bankCount"></div></div>
+<div class="layout"><section class="panel"><h2>取名条件</h2>
+
+<label class="label">字数</label><div class="chips" id="length"></div>
+<label class="label">风格</label><div class="chips" id="style"></div>
+<label class="label" for="keyword">指定用字（可选）</label><div class="fieldrow"><select class="field" id="position"><option value="any">包含</option><option value="start">开头</option><option value="end">结尾</option></select><input class="field" id="keyword" maxlength="6" placeholder="如：月、棠"></div>
+<label class="label" for="exclude">排除用字（可选）</label><input id="exclude" class="field" maxlength="24" placeholder="如：雪霜">
+<label class="label">词库范围</label><div class="chips" id="quality"></div>
+<label class="check"><input type="checkbox" id="common"> 尽量避开常见生僻字</label>
+<button class="primary" id="generate">生成一批 ID</button>
+<p class="hint">每批最多 24 个；不同批次尽量不重复。默认双字精选；3～6字可手动切换。部分风格只适合短名。</p>
+<div class="sep"></div><p class="hint">生成内容仅供取名参考，不代表游戏内可注册。</p></section>
+<section class="panel"><div class="resultsheader"><h2>刚刚生成</h2><div class="chips"><button class="small" id="copyAll">复制本批</button><button class="small" id="again">换一批</button><button class="small" id="reset">重置去重</button></div></div><p id="info" class="resultinfo" aria-live="polite">正在读取词库和屏蔽名单…</p><div class="report-note"><strong>违规 ID 反馈</strong><span>如生成的 ID 存在敏感、低俗、违规或不当内容，请复制该 ID 并上报管理员，核实后将加入屏蔽名单。QQ群：<b>963145452</b></span><button class="small" id="copyQQ">复制群号</button></div><div class="cards" id="cards"></div>
+<div class="sep"></div><div class="resultsheader"><h2>我的收藏 <span id="favCount"></span></h2><button class="small" id="copyFav">复制收藏</button></div><div class="favrow" id="favorites"></div><p class="hint">收藏保存在当前浏览器，点击收藏中的名字可移除。</p></section></div><div class="footer">江湖黑簿 · 取名阁 &nbsp; | &nbsp; 无需登录。诗词类显示实际出处；组合候选不冒充古诗词原文。</div>
+</main><div id="toast" class="toast" role="status" hidden></div>
+<script defer src="name-engine.js?v=1"></script><script defer src="naming-page.js?v=1"></script></body></html>
