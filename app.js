@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
 const PAGE_SIZE=10;
-let records=[],loaded=false,loading=false,page=1,viewerImages=[],viewerIndex=0,viewerZoomed=false,contactText="QQ群：双梦ID小超市（963145452）";
+let records=[],loaded=false,loading=false,page=1,viewerImages=[],viewerIndex=0,viewerZoomed=false,viewerLabel="脱敏凭证",contactText="QQ群：双梦ID小超市（963145452）";
 const validImage=s=>typeof s==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
 const imagePaths=r=>Array.isArray(r.images)?r.images.filter(s=>typeof s==="string"&&/^evidence\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(s)):(validImage(r.evidence)?[r.evidence]:[]);
 const normalize=s=>String(s??"").normalize("NFKC").toLocaleLowerCase().trim();
@@ -35,6 +35,7 @@ function updateStats(){
  $("statReviewed").textContent=String(actual.filter(r=>r.status==="已审核").length);
  $("statReview").textContent=String(actual.filter(r=>r.status==="争议复核").length);
  $("statResolved").textContent=String(actual.filter(r=>r.status==="争议解除").length);
+ $("homeTotal").textContent=$("statTotal").textContent;$("homeReviewed").textContent=$("statReviewed").textContent;$("homeReview").textContent=$("statReview").textContent;
 }
 function contactUpdate(text){
  contactText=text;$("contact").textContent=text;
@@ -62,17 +63,22 @@ function detail(r){
   });d.append(gallery);
  }
  const notice=el("aside","detail-notice","本记录仅反映历史交易风险，不认定当前持有者存在过错。");
- d.append(notice,btn("申诉与更正","linkbtn",()=>{$("detail").close();$("appeal").scrollIntoView({block:"start"})}));
+ d.append(notice,btn("申诉与更正","linkbtn",()=>{$("detail").close();navigateTo("appeal")}));
  $("detail").showModal();
 }
 function renderViewer(){
  const img=$("viewerImage");$("viewerError").hidden=true;viewerZoomed=false;
  $("viewerStage").classList.remove("zoomed");$("viewerZoom").textContent="原尺寸";$("viewerZoom").setAttribute("aria-pressed","false");
- img.hidden=false;img.src=viewerImages[viewerIndex];img.alt="脱敏凭证 "+(viewerIndex+1);
+ img.hidden=false;img.src=viewerImages[viewerIndex];img.alt=viewerLabel+(viewerImages.length>1?" "+(viewerIndex+1):"");
  $("viewerCount").textContent=(viewerIndex+1)+" / "+viewerImages.length;
  $("viewerPrev").disabled=viewerIndex===0;$("viewerNext").disabled=viewerIndex===viewerImages.length-1;
 }
-function openViewer(paths,index){viewerImages=paths;viewerIndex=index;renderViewer();$("viewer").showModal()}
+function openViewer(paths,index,label="脱敏凭证"){
+ viewerImages=paths;viewerIndex=index;viewerLabel=label;
+ $("viewerTitle").textContent=label==="脱敏凭证"?"凭证预览":label;
+ $("viewerPrev").hidden=paths.length<=1;$("viewerNext").hidden=paths.length<=1;$("viewerCount").hidden=paths.length<=1;
+ renderViewer();$("viewer").showModal();
+}
 function moveViewer(delta){const n=viewerIndex+delta;if(n>=0&&n<viewerImages.length){viewerIndex=n;renderViewer()}}
 function toggleZoom(){viewerZoomed=!viewerZoomed;$("viewerStage").classList.toggle("zoomed",viewerZoomed);$("viewerZoom").textContent=viewerZoomed?"适应窗口":"原尺寸";$("viewerZoom").setAttribute("aria-pressed",String(viewerZoomed))}
 function setPage(next){
@@ -131,12 +137,12 @@ async function load(){
   const error=el("div","empty");error.append(el("strong","","暂时无法读取档案"),el("p","hint","读取失败不代表没有风险记录。"),btn("重新加载","outline",load));$("results").replaceChildren(error);
  }finally{loading=false}
 }
-$("showNotice").addEventListener("click",showNotice);
 $("acceptNotice").addEventListener("click",acceptNotice);
-$("fullNotice").addEventListener("click",()=>{$("noticeDialog").close();$("about").scrollIntoView({block:"start"})});
+$("fullNotice").addEventListener("click",()=>{$("noticeDialog").close();navigateTo("notice")});
 $("search").addEventListener("input",resetPage);$("server").addEventListener("change",resetPage);$("status").addEventListener("change",resetPage);
 $("reset").addEventListener("click",resetFilters);$("close").addEventListener("click",()=>$("detail").close());
 $("copyContact").addEventListener("click",contactCopy);
+$("posterButton").addEventListener("click",()=>openViewer([$("recruitPoster").getAttribute("src")],0,"腹黑 · 帮会招募海报"));
 $("viewerPrev").addEventListener("click",()=>moveViewer(-1));$("viewerNext").addEventListener("click",()=>moveViewer(1));
 $("viewerZoom").addEventListener("click",toggleZoom);$("viewerClose").addEventListener("click",()=>$("viewer").close());
 $("viewer").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();moveViewer(-1)}if(e.key==="ArrowRight"){e.preventDefault();moveViewer(1)}});
@@ -145,14 +151,135 @@ $("viewerImage").addEventListener("error",()=>{$("viewerError").hidden=false;$("
 $("backTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"auto"}));
 window.addEventListener("scroll",()=>$("backTop").hidden=window.scrollY<550,{passive:true});
 window.addEventListener("pageshow",e=>{if(e.persisted)firstNotice()});
-function initMotion(){
- // Progressive enhancement: without the observer, all content stays visible.
- if(typeof IntersectionObserver==="undefined"||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
- const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add("revealed");observer.unobserve(entry.target)}}
- },{threshold:0.12});
- document.querySelectorAll(".reveal").forEach(section=>{section.classList.add("reveal-ready");observer.observe(section)});
-}
 $("noticeDialog").addEventListener("close",()=>document.body.classList.add("notice-dismissed"));
-contactUpdate(contactText);firstNotice();initMotion();load();
 
+// Separate hash-based pages: navigable, shareable links work on Pages and offline.
+const routes={home:"首页",archive:"风险查询",notice:"声明须知",appeal:"申诉纠错"};
+const aliases={top:"home",about:"notice"};
+let activeRoute="",motionEnabled=true;
+const motionMedia=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+try{motionEnabled=localStorage.getItem("jianghu-motion")!=="off"}catch(_){}
+function isRoute(key){return Object.prototype.hasOwnProperty.call(routes,key)}
+function routeName(){const key=location.hash.slice(1).toLowerCase();return isRoute(key)?key:(Object.prototype.hasOwnProperty.call(aliases,key)?aliases[key]:"home")}
+let pendingRoute="",routeTimer=0,quickFocus=false;
+function navigateTo(name){if(!isRoute(name))return;if(location.hash!=="#"+name)location.hash=name;applyRoute(name)}
+function commitRoute(name,initial=false){
+ pendingRoute="";activeRoute=name;
+ for(const section of document.querySelectorAll("[data-page]")){
+  const active=section.dataset.page===name;section.hidden=!active;section.classList.remove("page-leave","page-enter");if(active&&!initial){void section.offsetWidth;section.classList.add("page-enter")}
+ }
+ for(const a of document.querySelectorAll("[data-route-link]")){
+  if(a.dataset.routeLink===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+ }
+ const ad=document.querySelector(".recruitment");
+ if(ad&&name==="archive")$("archiveAd").append(ad);
+ if(ad&&name==="home")$("homeAd").append(ad);
+ document.title=routes[name]+" · 江湖黑簿";
+ if(name==="home")resizeHero();else if(name!=="archive")quickFocus=false;
+ window.scrollTo({top:0,behavior:"instant"});
+ if(!initial){const panel=$(name);panel?.setAttribute("tabindex","-1");if(quickFocus&&name==="archive"){$("search").focus({preventScroll:true});quickFocus=false}else panel?.focus({preventScroll:true})}
+}
+function applyRoute(name=routeName(),initial=false){
+ if(!isRoute(name))name="home";
+ if(pendingRoute===name)return;
+ if(routeTimer){clearTimeout(routeTimer);routeTimer=0}
+ if(activeRoute===name){pendingRoute="";$(name)?.classList.remove("page-leave");if(quickFocus&&name==="archive"){$("search").focus({preventScroll:true});quickFocus=false}return}
+ if(initial||!activeRoute||!enabled()){commitRoute(name,initial);return}
+ pendingRoute=name;$(activeRoute).classList.remove("page-enter");$(activeRoute).classList.add("page-leave");
+ routeTimer=setTimeout(()=>{routeTimer=0;commitRoute(name)},230);
+}
+window.addEventListener("hashchange",()=>applyRoute());
+$("quickSearch").addEventListener("submit",e=>{e.preventDefault();$("search").value=$("quickQuery").value;resetPage();quickFocus=true;navigateTo("archive")});
+$("footerTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:motionEnabled&&!motionMedia?.matches?"smooth":"instant"}));
+$("reopenNotice").addEventListener("click",showNotice);
+
+// Two non-interactive canvas layers: moving ink scenery and a fine-pointer gold ink trail.
+const ambient=$("ambientCanvas"),pointer=$("pointerCanvas");
+const bg=ambient.getContext?.("2d"),fg=pointer.getContext?.("2d"),heroCanvas=$("heroCanvas"),heroCtx=heroCanvas.getContext?.("2d");
+let heroW=0,heroH=0;
+const fine=window.matchMedia?.("(pointer:fine) and (hover:hover)");
+let W=0,H=0,dpr=1,raf=0,lastBg=0,lastFrame=0,paints=[],mx=-100,my=-100,inside=false,clicks=[],overLink=false;
+const dust=Array.from({length:34},(_,i)=>({x:(i*.618033)%1,y:(i*.381966+.19)%1,r:2+(i%6)*1.1,s:18+(i%7)*7,p:i*1.78}));
+const colors=["#ec8b97","#9dbcbc","#a0a1d4","#e6b079"];
+function resizeCanvas(){
+ W=Math.max(1,window.innerWidth||1);H=Math.max(1,window.innerHeight||1);dpr=Math.min(window.devicePixelRatio||1,1.5);
+ for(const c of [ambient,pointer]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+ for(const ctx of [bg,fg])ctx?.setTransform(dpr,0,0,dpr,0,0);
+ drawBackground(0);resizeHero();
+}
+function resizeHero(){
+ if(!heroCtx)return;
+ heroW=heroCanvas.clientWidth;heroH=heroCanvas.clientHeight;
+ if(!heroW||!heroH)return;
+ heroCanvas.width=Math.round(heroW*dpr);heroCanvas.height=Math.round(heroH*dpr);
+ heroCtx.setTransform(dpr,0,0,dpr,0,0);drawHero(0);
+}
+function spark(ctx,x,y,r,a,color,diamond){
+ ctx.save();ctx.globalAlpha=a;ctx.fillStyle=color;ctx.translate(x,y);
+ if(diamond){ctx.rotate(Math.PI/4);ctx.fillRect(-r*.58,-r*.58,r*1.16,r*1.16)}
+ else{ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill()}
+ ctx.restore();
+}
+function drawHero(t){
+ if(!heroCtx||!heroW||!heroH||activeRoute!=="home")return;
+ heroCtx.clearRect(0,0,heroW,heroH);
+ const secs=t/1000;
+ for(let i=0;i<dust.length;i++){
+  const p=dust[i],w=heroW+40,h=heroH+40;
+  const x=(p.x*w+secs*p.s)%w-20,y=(p.y*h+secs*(11+i%5*3))%h-20+Math.sin(secs*.9+p.p)*22;
+  spark(heroCtx,x,y,p.r, .25+.15*Math.sin(secs*1.3+p.p),colors[i%4],i%4===0);
+ }
+}
+function drawBackground(t){
+ if(!bg)return;
+ bg.clearRect(0,0,W,H);
+ const g=bg.createLinearGradient(0,0,W,H);g.addColorStop(0,"#fcfaf7");g.addColorStop(.54,"#f6f6f4");g.addColorStop(1,"#f9f6f9");bg.fillStyle=g;bg.fillRect(0,0,W,H);
+ const secs=t/1000;
+ const a=[["rgba(247,174,184,.35)",.12,.21],["rgba(160,223,208,.34)",.85,.28],["rgba(193,187,244,.30)",.48,.82]];
+ for(let i=0;i<a.length;i++){
+  const x=W*(a[i][1]+Math.sin(secs*.24+i)*.13),y=H*(a[i][2]+Math.cos(secs*.29+i)*.15),r=Math.max(W,H)*.53;
+  const f=bg.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,a[i][0]);f.addColorStop(1,"rgba(255,255,255,0)");bg.fillStyle=f;bg.fillRect(0,0,W,H)
+ }
+ for(let i=0;i<18;i++){const p=dust[i],x=(p.x*(W+30)+secs*p.s*.65)%(W+30)-15,y=(p.y*(H+30)+secs*13)%(H+30)-15;spark(bg,x,y,p.r*.75,.18,colors[i%4],i%3===0)}
+}
+function drawPointer(t){
+ if(!fg)return;
+ fg.clearRect(0,0,W,H);
+ if(!enabled()||!fine?.matches||!inside||document.querySelector("dialog[open]"))return;
+ paints=paints.filter(p=>t-p.t<620);
+ for(let i=0;i<paints.length;i++){
+  const p=paints[i],a=Math.max(0,1-(t-p.t)/620);
+  spark(fg,p.x,p.y,1.7+a*3,a*.66,colors[i%4],i%3===0);
+  if(i>0){const q=paints[i-1];fg.strokeStyle="rgba(205,111,145,"+(a*.22)+")";fg.lineWidth=1.2+a*2.7;fg.beginPath();fg.moveTo(q.x,q.y);fg.lineTo(p.x,p.y);fg.stroke()}
+ }
+ clicks=clicks.filter(p=>t-p.t<500);
+ for(const p of clicks){const a=1-(t-p.t)/500;fg.strokeStyle="rgba(121,146,211,"+(a*.7)+")";fg.lineWidth=1.7;fg.beginPath();fg.arc(p.x,p.y,8+(1-a)*32,0,Math.PI*2);fg.stroke();for(let i=0;i<5;i++){const theta=i*Math.PI*2/5;spark(fg,p.x+Math.cos(theta)*(1-a)*36,p.y+Math.sin(theta)*(1-a)*36,2.6+2*a,a,colors[i%4],i%2===0)}}
+ fg.save();fg.translate(mx,my);const r=overLink?15:9;fg.strokeStyle="#6556a4";fg.lineWidth=1.6;fg.beginPath();fg.arc(0,0,r,0,Math.PI*2);fg.stroke();fg.fillStyle="#e08c9e";fg.beginPath();fg.arc(0,0,2.8,0,Math.PI*2);fg.fill();fg.restore();
+}
+function enabled(){return motionEnabled&&!motionMedia?.matches}
+function frame(t){
+ raf=0;if(!enabled()||document.hidden)return;
+ if(t-lastBg>30){drawBackground(t);drawHero(t);lastBg=t}
+ if(t-lastFrame>12){drawPointer(t);lastFrame=t}
+ raf=requestAnimationFrame(frame)
+}
+function syncMotion(){
+ const on=enabled();
+ if(!on&&pendingRoute){clearTimeout(routeTimer);routeTimer=0;commitRoute(pendingRoute)}
+ document.body.classList.toggle("effects-off",!on);document.body.classList.toggle("custom-pointer",!!(on&&fine?.matches&&fg));
+ $("motionToggle").textContent=on?"特效：开启":"特效：关闭";$("motionToggle").setAttribute("aria-pressed",String(on));
+ if(raf)cancelAnimationFrame(raf);raf=0;fg?.clearRect(0,0,W,H);
+ if(on&&!document.hidden&&(bg||fg))raf=requestAnimationFrame(frame);else {drawBackground(0);drawHero(0)}
+}
+$("motionToggle").addEventListener("click",()=>{motionEnabled=!motionEnabled;try{localStorage.setItem("jianghu-motion",motionEnabled?"on":"off")}catch(_){}syncMotion()});
+window.addEventListener("pointermove",e=>{
+ if(e.pointerType!=="mouse"||!enabled())return;
+ mx=e.clientX;my=e.clientY;overLink=!!e.target?.closest?.("a,button");inside=!(e.target?.matches?.("input,textarea,select"));document.body.classList.toggle("pointer-present",inside);if(!inside){paints=[];fg?.clearRect(0,0,W,H);return}
+ const now=performance.now();const p=paints[paints.length-1];if(!p||Math.hypot(mx-p.x,my-p.y)>=3){paints.push({x:mx,y:my,t:now});if(paints.length>36)paints.shift()}
+},{passive:true});
+document.addEventListener("pointerleave",()=>{inside=false;paints=[];document.body.classList.remove("pointer-present");fg?.clearRect(0,0,W,H)});
+window.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&enabled())clicks.push({x:e.clientX,y:e.clientY,t:performance.now()})},{passive:true});
+window.addEventListener("resize",resizeCanvas,{passive:true});
+document.addEventListener("visibilitychange",syncMotion);
+motionMedia?.addEventListener?.("change",syncMotion);fine?.addEventListener?.("change",syncMotion);
+resizeCanvas();syncMotion();applyRoute(routeName(),true);contactUpdate(contactText);firstNotice();load();

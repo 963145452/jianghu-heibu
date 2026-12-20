@@ -6,27 +6,45 @@
 <meta name="description" content="江湖黑簿，剑网3双梦历史ID交易风险档案。非官方、非营利，仅供风险参考。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>江湖黑簿 · 双梦ID风险档案</title>
-<link rel="stylesheet" href="style.css?v=5">
-<script defer src="app.js?v=5"></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script defer src="app.js?v=10"></script>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#top"><span class="seal">黑簿</span><span>江湖黑簿<small>双梦 ID 风险档案</small></span></a><nav aria-label="站点导航"><a href="#archive">风险查询</a><a href="#about">关于本站</a><button class="nav-button" id="showNotice" type="button">访问须知</button><a href="#appeal">申诉纠错</a></nav></div></header>
-<main id="top" class="wrap">
+<canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+<canvas id="pointerCanvas" class="pointer-canvas" aria-hidden="true"></canvas>
+
+<header class="top"><div class="wrap nav"><a class="brand" href="#home"><span class="seal"><span>江湖</span><span>黑簿</span></span><span>江湖黑簿<small>双梦 ID 风险档案</small></span></a><nav aria-label="站点导航"><a href="#home" data-route-link="home">首页</a><a href="#archive" data-route-link="archive">风险查询</a><a href="#notice" data-route-link="notice">声明须知</a><a href="#appeal" data-route-link="appeal">申诉纠错</a></nav><button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" title="开启或关闭动态特效">特效：开启</button></div></header>
+<main id="top" class="wrap portal-main">
+<section class="route-page" data-page="home" id="home" aria-labelledby="homeTitle">
 <section class="hero">
-<div class="hero-copy"><div class="eyebrow"><span></span> 剑网3 · 双梦玩家公益档案</div><h1>江湖<span>黑簿</span></h1><p class="motto">江湖有名，交易有据。</p><p class="intro">记录历史交易争议，减少重复经济损失。<br>不鼓励ID交易，不干涉普通玩家正常游戏。</p><a class="primary hero-action" href="#archive">查询风险档案 <span aria-hidden="true">→</span></a></div>
-<div class="art" aria-hidden="true"><div class="moon"></div><div class="mist mist-one"></div><div class="mist mist-two"></div><div class="mist mist-three"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="book"><div class="booklabel">江湖黑簿</div><i></i><i></i><i></i><i></i></div><div class="artstamp">有据</div></div>
+<div class="hero-scene" aria-hidden="true"><div class="blob blob-peach"></div><div class="blob blob-mint"></div><div class="blob blob-lilac"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div></div>
+<canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+<div class="hero-copy"><div class="eyebrow"><span></span> 剑网3 · 双梦玩家公益档案</div><h1 id="homeTitle">江湖<span>黑簿</span></h1><p class="motto">江湖有名，交易有据。</p><p class="intro">记录历史交易争议，减少重复经济损失。<br>不鼓励ID交易，不干涉普通玩家正常游戏。</p><a class="hero-statement" href="#notice">阅读声明须知 <span aria-hidden="true">↗</span></a></div>
+<div class="search-console"><div class="console-header"><div class="console-icon" aria-hidden="true">⌕</div><div><h2>风险档案查询</h2><p>查询游戏ID、档案编号或关键词</p></div></div>
+<form class="hero-search" id="quickSearch" role="search"><label class="hero-search-box"><span aria-hidden="true">⌕</span><input id="quickQuery" aria-label="查询游戏ID" placeholder="输入游戏ID或档案编号" type="search" autocomplete="off"></label><button class="primary" type="submit">立即查询 <span aria-hidden="true">→</span></button></form>
+<div class="home-stat-list" aria-label="正式档案统计"><div><strong id="homeTotal">—</strong><span>正式收录</span></div><div><strong id="homeReviewed">—</strong><span>已审核</span></div><div><strong id="homeReview">—</strong><span>争议复核</span></div></div>
+<p class="console-note">未查到记录不代表交易安全。</p></div>
 </section>
-<aside class="notice"><span class="notice-mark">告</span><div><strong>风险记录 ≠ 持有者有过错</strong><p>本站不支持、不鼓励任何形式的非官方ID交易。收录仅针对历史风险事件，与当前游戏ID持有者无必然关联。</p></div><a href="#about">详细说明 →</a></aside>
-<section id="archive" class="archive">
-<div class="sectionhead"><div><span class="eyebrow">风险档案</span><h2>查一查历史记录</h2></div><div class="count" id="count" aria-live="polite">正在读取档案…</div></div>
+<div class="home-lower"><div class="home-links">
+<aside class="notice"><span class="notice-mark">告</span><div><strong>风险记录 ≠ 持有者有过错</strong><p>本站不支持、不鼓励任何形式的非官方ID交易。收录仅针对历史风险事件，与当前游戏ID持有者无必然关联。</p></div><a href="#notice">详细说明 →</a></aside>
+<div class="gateway-grid"><a class="gateway" href="#archive"><span class="gateway-icon" aria-hidden="true">⌕</span><div><h2>风险档案</h2><p>查询、筛选与查看历史记录</p></div><span aria-hidden="true">→</span></a>
+<a class="gateway" href="#notice"><span class="gateway-icon" aria-hidden="true">§</span><div><h2>声明须知</h2><p>了解收录原则与本站立场</p></div><span aria-hidden="true">→</span></a>
+<a class="gateway" href="#appeal"><span class="gateway-icon" aria-hidden="true">↻</span><div><h2>申诉纠错</h2><p>登记事件或申请复核更正</p></div><span aria-hidden="true">→</span></a></div>
+</div><div id="homeAd"><aside class="recruitment" aria-labelledby="recruitTitle"><div class="recruit-card"><div class="recruit-head"><span class="ad-label">帮会招募广告</span><span class="ad-type">双梦 · 恶人</span></div><h2 id="recruitTitle">腹黑 · 亲友帮</h2><p class="recruit-sub">主PVP · 副PVE｜轻松友好</p><button class="poster-button" id="posterButton" type="button" aria-label="放大查看腹黑帮会招募海报"><img id="recruitPoster" src="assets/fuhei-recruitment.webp" alt="双梦恶人腹黑帮会招募海报" width="1199" height="1312"><span class="poster-zoom">放大查看海报 ↗</span></button><p class="recruit-note">招募福利以帮会最新公告为准。广告与档案收录、审核无关。</p></div></aside></div></div></section>
+<section class="route-page" data-page="archive" id="archive" hidden>
+<div class="page-heading"><div><a class="breadcrumb" href="#home">首页</a><span class="breadcrumb"> / 风险查询</span><h1>风险档案</h1><p>历史事件记录 · 查询所有已公开档案</p></div></div>
+<div class="archive-layout"><section id="archiveContent" class="archive">
+<div class="sectionhead"><div><h2>风险档案查询</h2></div><div class="count" id="count" aria-live="polite">正在读取档案…</div></div>
 <div class="stats" aria-label="档案统计"><div><span>正式收录</span><strong id="statTotal">—</strong></div><div><span>已审核</span><strong id="statReviewed">—</strong></div><div><span>争议复核</span><strong id="statReview">—</strong></div><div><span>争议解除</span><strong id="statResolved">—</strong></div></div>
 <div class="filters"><label class="search">⌕ <input id="search" type="search" placeholder="输入游戏ID、档案编号或关键词" autocomplete="off" aria-label="搜索游戏ID、档案编号或关键词"></label><label><span class="sr">服务器</span><select id="server"><option value="">全部服务器</option></select></label><label><span class="sr">记录状态</span><select id="status"><option value="">全部状态</option><option>已审核</option><option>争议复核</option><option>争议解除</option></select></label><button id="reset" class="outline">重置</button></div>
 <div id="demo" class="demo" hidden>演示数据 · 以下标注「演示」的记录均为虚构示例，不对应真实玩家。</div>
 <div id="results" aria-live="polite" aria-busy="true" class="results" tabindex="-1"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <nav id="pagination" class="pagination" aria-label="风险档案分页" hidden></nav>
 <p class="hint">未查到记录不代表交易安全。已收录也不代表当前持有者有过错。仅供历史风险参考。</p>
-</section>
-<section id="about" class="paper reveal"><div class="sectionhead"><div><span class="eyebrow">本站立场</span><h2>关于江湖黑簿</h2></div></div>
+</section><div id="archiveAd"></div></div></section>
+<section class="route-page" data-page="notice" id="notice" hidden>
+<div class="page-heading"><div><a class="breadcrumb" href="#home">首页</a><span class="breadcrumb"> / 声明须知</span><h1>声明须知</h1><p>记录历史风险，不给玩家贴标签。</p></div></div>
+<section id="noticeContent" class="paper statement-paper"><div class="sectionhead"><div><span class="eyebrow">本站立场</span><h2>声明须知</h2></div><button id="reopenNotice" class="outline" type="button">再次查看访问须知</button></div>
 <p>江湖黑簿是由剑网3双梦玩家自发建立的非官方、非营利性ID交易风险档案库。我们知晓并尊重游戏官方规则。本站不支持、不提倡、不鼓励、不组织任何形式的私下ID买卖；具体规则以游戏官方最新公告及协议为准。</p>
 <h3>一、建站初衷</h3><p>部分玩家之间客观存在ID交易行为，在达成交易意向或付款后，可能在改名交接过程中被第三方抢先注册，导致原交易不能完成。存在争议的ID也可能再次进入交易圈，使不知情的玩家遭受重复经济损失。本站仅为有查询需求的玩家提供历史记录与风险参考，并非为了推动ID交易。</p>
 <h3>二、关于正常玩家</h3><p>通过游戏正常机制注册、使用可用昵称是正常游戏行为。本站不主张特定ID的优先注册权，不认定正常注册或持有曾涉及历史争议的ID有任何过错。正常玩家无需因本站登记而改名、归还ID、支付费用或承担他人的交易责任。本站反对骚扰、辱骂、围堵、人肉搜索及网络暴力。</p>
@@ -34,19 +52,22 @@
 <h3>四、申诉与纠错</h3><p>游戏ID具有流动性，历史事件可能与当前持有者无关。任何相关玩家均可申请复核；如存在合理争议，管理员应暂停公开争议细节，核实后更正、撤销或删除。</p>
 <h3>五、风险提示</h3><p>本站与剑网3官方、西山居及ID交易商家无关联，不提供交易撮合、担保、中介、估价或资金托管。未收录不代表安全，已收录也不代表当前持有者有过错。请遵守游戏规则、理性消费、谨防受骗。我们无意将小众圈子的交易规则强加于广大剑网3玩家。</p>
 <blockquote>江湖黑簿，记录的是历史风险，而不是给玩家贴上标签。<br>愿江湖少一些欺骗，多一份善意。</blockquote>
-</section>
-<section id="appeal" class="paper appeal reveal"><div><span class="eyebrow">纠错机制</span><h2>申诉与更正</h2><p>如需登记历史风险事件，或发现记录有误，请通过下列管理员联系渠道提交档案编号、相关说明与脱敏凭证。请勿在公开场合晒出私人资料。</p><div class="contact"><div><span class="contact-label">管理员联系渠道</span><p id="contact">QQ群：双梦ID小超市（963145452）</p></div><div class="contact-actions"><button type="button" id="copyContact" class="outline">复制群号</button><span id="contactFeedback" class="copy-feedback" role="status"></span></div></div><p class="hint">不要求正常持有者证明自己无过错，也不会要求改名或缴费。</p></div></section>
-</main>
-<footer><div class="wrap foot"><div class="brand"><span class="seal">黑簿</span><span>江湖黑簿<small>江湖有名，交易有据。</small></span></div><p>非官方 · 非营利 · 不提供交易服务<br>本站内容仅用于历史风险参考，不针对任何正常玩家。</p><a href="#top">返回顶部 ↑</a></div></footer>
+</section></section>
+<section class="route-page" data-page="appeal" id="appeal" hidden>
+<div class="page-heading"><div><a class="breadcrumb" href="#home">首页</a><span class="breadcrumb"> / 申诉纠错</span><h1>申诉纠错</h1><p>核实历史风险事件 · 支持复核、更正与撤销</p></div></div>
+<section id="appealContent" class="paper appeal"><div><span class="eyebrow">纠错机制</span><h2>申诉与更正</h2><p>如需登记历史风险事件，或发现记录有误，请通过下列管理员联系渠道提交档案编号、相关说明与脱敏凭证。请勿在公开场合晒出私人资料。</p><div class="contact"><div><span class="contact-label">管理员联系渠道</span><p id="contact">QQ群：双梦ID小超市（963145452）</p></div><div class="contact-actions"><button type="button" id="copyContact" class="outline">复制群号</button><span id="contactFeedback" class="copy-feedback" role="status"></span></div></div><p class="hint">不要求正常持有者证明自己无过错，也不会要求改名或缴费。</p></div></section>
+<section class="paper submission"><h2>登记需要提供的材料</h2><ul><li>完整交易聊天记录</li><li>付款凭证</li><li>ID被抢注相关凭证</li><li>其他补充材料</li></ul><p class="hint">请通过管理员联系渠道提交，公开凭证必须脱敏；无有效凭证的指控不予收录。</p></section>
+</section></main>
+<footer><div class="wrap foot"><div class="brand"><span class="seal"><span>江湖</span><span>黑簿</span></span><span>江湖黑簿<small>江湖有名，交易有据。</small></span></div><p>非官方 · 非营利 · 不提供交易服务<br>本站内容仅用于历史风险参考，不针对任何正常玩家。</p><button id="footerTop" class="footer-top" type="button">返回顶部 ↑</button></div></footer>
 <button id="backTop" type="button" class="back-top" aria-label="返回顶部" hidden>↑<span>顶部</span></button>
 <div id="toast" class="toast" role="status" hidden></div>
 <dialog id="noticeDialog" aria-labelledby="noticeTitle" class="notice-dialog">
- <div class="notice-brand"><span class="seal">黑簿</span><div><strong>江湖黑簿</strong><small>江湖有名，交易有据。</small></div></div>
+ <div class="notice-brand"><span class="seal"><span>江湖</span><span>黑簿</span></span><div><strong>江湖黑簿</strong><small>江湖有名，交易有据。</small></div></div>
  <h2 id="noticeTitle">访问须知</h2>
  <p>本站是由剑网3双梦玩家自发建立的非官方、非营利性历史风险档案库。</p>
  <ul class="notice-list"><li>不支持、不鼓励任何形式的游戏ID交易。</li><li>仅记录有凭证的历史交易争议，减少重复经济损失。</li><li>支持申诉、更正与撤销，反对恶意举报、骚扰和网络暴力。</li></ul>
  <div class="notice-emphasis"><strong>风险记录 ≠ 当前持有者有过错</strong><p>不影响正常玩家注册和使用游戏昵称，也不要求任何人改名、归还ID或缴费。</p></div>
- <div class="notice-actions"><button type="button" class="primary" id="acceptNotice">我已了解，进入档案库</button><button class="linkbtn" id="fullNotice" type="button">查看完整本站声明</button></div>
+ <div class="notice-actions"><button type="button" class="primary" id="acceptNotice">我已了解，进入档案库</button><button class="linkbtn" id="fullNotice" type="button">查看完整声明须知</button></div>
 </dialog>
 <dialog id="detail" aria-labelledby="detailTitle" class="detail-dialog"><div class="dialoghead"><div><span class="eyebrow">历史风险档案</span><h2 id="detailTitle">档案详情</h2></div><button id="close" class="outline" aria-label="关闭档案详情" type="button">关闭 ×</button></div><div id="detailContent"></div><div id="detailFeedback" class="detail-feedback" role="status" hidden></div></dialog>
 <dialog id="viewer" class="viewer" aria-labelledby="viewerTitle"><div class="viewer-head"><h2 id="viewerTitle">凭证预览</h2><button class="outline" id="viewerClose" type="button">关闭 ×</button></div><div id="viewerStage" class="viewer-stage"><img id="viewerImage" alt="脱敏凭证"></div><p id="viewerError" class="viewer-error" hidden>图片暂时无法加载。</p><div class="viewer-controls"><button class="outline" id="viewerPrev" type="button">← 上一张</button><span id="viewerCount" aria-live="polite"></span><button class="outline" id="viewerNext" type="button">下一张 →</button><button class="outline" id="viewerZoom" type="button" aria-pressed="false">原尺寸</button></div></dialog>
