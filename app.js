@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
-const PAGE_SIZE=10, NOTICE_KEY="jianghu-heibu-notice-2026-12-v1";
+const PAGE_SIZE=10;
 let records=[],loaded=false,loading=false,page=1,viewerImages=[],viewerIndex=0,viewerZoomed=false,contactText="QQ群：双梦ID小超市（963145452）";
 const validImage=s=>typeof s==="string"&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
 const imagePaths=r=>Array.isArray(r.images)?r.images.filter(s=>typeof s==="string"&&/^evidence\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(s)):(validImage(r.evidence)?[r.evidence]:[]);
@@ -10,8 +10,8 @@ const stateClass=s=>({"已审核":"reviewed","争议复核":"review","争议解�
 const badge=s=>el("span","badge "+stateClass(s),s);
 function btn(label,cls,fn){const x=el("button",cls,label);x.type="button";x.addEventListener("click",fn);return x}
 function showNotice(){if(!$("noticeDialog").open)$("noticeDialog").showModal()}
-function acceptNotice(){try{localStorage.setItem(NOTICE_KEY,"accepted")}catch(_){}$("noticeDialog").close()}
-function firstNotice(){let accepted=false;try{accepted=localStorage.getItem(NOTICE_KEY)==="accepted"}catch(_){}if(!accepted)showNotice()}
+function acceptNotice(){$("noticeDialog").close()}
+function firstNotice(){showNotice()}
 let toastTimer,detailTimer;
 function flash(message,target){
  const t=$(target||"toast");t.textContent=message;t.hidden=false;
@@ -144,4 +144,15 @@ $("viewer").addEventListener("close",()=>{$("viewerImage").removeAttribute("src"
 $("viewerImage").addEventListener("error",()=>{$("viewerError").hidden=false;$("viewerImage").hidden=true});
 $("backTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"auto"}));
 window.addEventListener("scroll",()=>$("backTop").hidden=window.scrollY<550,{passive:true});
-contactUpdate(contactText);firstNotice();load();
+window.addEventListener("pageshow",e=>{if(e.persisted)firstNotice()});
+function initMotion(){
+ // Progressive enhancement: without the observer, all content stays visible.
+ if(typeof IntersectionObserver==="undefined"||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add("revealed");observer.unobserve(entry.target)}}
+ },{threshold:0.12});
+ document.querySelectorAll(".reveal").forEach(section=>{section.classList.add("reveal-ready");observer.observe(section)});
+}
+$("noticeDialog").addEventListener("close",()=>document.body.classList.add("notice-dismissed"));
+contactUpdate(contactText);firstNotice();initMotion();load();
+

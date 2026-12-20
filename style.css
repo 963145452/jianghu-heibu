@@ -114,3 +114,59 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:370px){.stats span{font-size:11px}.stats>div{padding:11px 7px}.hero{padding:20px}.hero h1{font-size:45px}.nav nav{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Living ink: deliberate, inexpensive transform/opacity animations. */
+.hero .moon{animation:moon-breathe 10s ease-in-out infinite;transform-origin:center}
+@keyframes moon-breathe{0%,100%{transform:scale(.98);opacity:.66}50%{transform:scale(1.055);opacity:.87}}
+.hero .m1{animation:mountain-drift-1 18s ease-in-out infinite}
+.hero .m2{animation:mountain-drift-2 22s ease-in-out infinite}
+.hero .m3{animation:mountain-drift-3 25s ease-in-out infinite}
+@keyframes mountain-drift-1{0%,100%{transform:translate(0,20px)}50%{transform:translate(-8px,16px)}}
+@keyframes mountain-drift-2{0%,100%{transform:translate(-20px,46px)}50%{transform:translate(-7px,40px)}}
+@keyframes mountain-drift-3{0%,100%{transform:translate(7px,89px)}50%{transform:translate(0,84px)}}
+.hero .mist{position:absolute;z-index:1;pointer-events:none;height:32px;width:90%;border-radius:100%;background:radial-gradient(ellipse,#fbf6e9a0 0%,#f5e9cc25 49%,transparent 74%);filter:blur(4px);opacity:.58;left:-12%}
+.hero .mist-one{bottom:63px;animation:mist-drift 15s ease-in-out infinite}
+.hero .mist-two{bottom:20px;animation:mist-drift 20s ease-in-out -8s infinite;left:-2%;width:110%}
+.hero .mist-three{bottom:111px;height:22px;width:67%;animation:mist-drift 18s ease-in-out -4s infinite;opacity:.42;left:15%}
+@keyframes mist-drift{0%,100%{transform:translateX(-9px)}50%{transform:translateX(34px)}}
+.hero .book{z-index:2;animation:book-float 6s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes book-float{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-9px) rotate(-7deg)}}
+.hero .artstamp{z-index:3}
+.hero-copy>*{animation:ink-rise .65s cubic-bezier(.2,.75,.25,1) both;animation-play-state:running}
+.hero-copy h1{animation-delay:80ms}
+.hero-copy .motto{animation-delay:150ms}
+.hero-copy .intro{animation-delay:220ms}
+.hero-copy .hero-action{animation-delay:290ms}
+body.notice-dismissed .hero-copy>*{animation-name:ink-rise-after-notice}
+@keyframes ink-rise-after-notice{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ink-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.nav nav a,.nav-button{position:relative}
+.nav nav a::after,.nav-button::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .24s ease}
+.nav nav a:hover::after,.nav-button:hover::after,.nav nav a:focus-visible::after,.nav-button:focus-visible::after{transform:scaleX(1)}
+.primary{transition:background .2s,box-shadow .2s,transform .2s}
+.primary:hover{transform:translateY(-2px)}
+.primary:active,.outline:active:not(:disabled),.page-btn:active:not(:disabled){transform:translateY(1px)}
+.hero-action span{transition:transform .2s}
+.hero-action:hover span{transform:translateX(4px)}
+.record{animation:card-in .42s cubic-bezier(.2,.75,.25,1) backwards;transition:transform .22s,box-shadow .22s,border-color .22s}
+.record:nth-child(2){animation-delay:35ms}
+.record:nth-child(3){animation-delay:70ms}
+.record:nth-child(4){animation-delay:105ms}
+.record:nth-child(5){animation-delay:140ms}
+.record:nth-child(6){animation-delay:175ms}
+.record:nth-child(7){animation-delay:210ms}
+.record:nth-child(8){animation-delay:245ms}
+.record:nth-child(9){animation-delay:280ms}
+.record:nth-child(10){animation-delay:315ms}
+@keyframes card-in{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover) and (pointer:fine){.record:hover{transform:translateY(-3px);box-shadow:0 10px 24px #4a39231a}.evidence-tile{transition:transform .18s,border-color .18s,box-shadow .18s}.evidence-tile:hover{transform:translateY(-2px);box-shadow:0 5px 12px #4a39231a}}
+.reveal-ready{opacity:0;transform:translateY(14px);transition:opacity .55s ease-out,transform .55s ease-out}
+.reveal-ready.revealed,.reveal-ready:focus-within,.reveal-ready:target{opacity:1;transform:none}
+/* No content is hidden if the reader disables animation. */
+@media(prefers-reduced-motion:reduce){
+ .hero-copy>*,.hero .moon,.hero .book,.hero .mountain,.hero .mist,.record{animation:none!important}
+ .hero-copy>*,.record{opacity:1}
+ .hero .mist{opacity:.45}
+ .reveal-ready{opacity:1;transform:none}
+ .primary:hover,.record:hover,.evidence-tile:hover{transform:none}
+}
