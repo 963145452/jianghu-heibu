@@ -142,7 +142,7 @@ $("fullNotice").addEventListener("click",()=>{$("noticeDialog").close();navigate
 $("search").addEventListener("input",resetPage);$("server").addEventListener("change",resetPage);$("status").addEventListener("change",resetPage);
 $("reset").addEventListener("click",resetFilters);$("close").addEventListener("click",()=>$("detail").close());
 $("copyContact").addEventListener("click",contactCopy);
-$("posterButton").addEventListener("click",()=>openViewer([$("recruitPoster").getAttribute("src")],0,"腹黑 · 帮会招募海报"));
+
 $("viewerPrev").addEventListener("click",()=>moveViewer(-1));$("viewerNext").addEventListener("click",()=>moveViewer(1));
 $("viewerZoom").addEventListener("click",toggleZoom);$("viewerClose").addEventListener("click",()=>$("viewer").close());
 $("viewer").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();moveViewer(-1)}if(e.key==="ArrowRight"){e.preventDefault();moveViewer(1)}});
@@ -153,6 +153,52 @@ window.addEventListener("scroll",()=>$("backTop").hidden=window.scrollY<550,{pas
 window.addEventListener("pageshow",e=>{if(e.persisted)firstNotice()});
 $("noticeDialog").addEventListener("close",()=>document.body.classList.add("notice-dismissed"));
 
+// Independent public ad configuration; never use remote HTML or executable URLs.
+const defaultAd={id:"fuhei",title:"腹黑 · 亲友帮",subtitle:"主PVP · 副PVE｜轻松友好",label:"双梦 · 恶人",description:"招募福利以帮会最新公告为准。",image:"assets/fuhei-recruitment.webp"};
+let ads=[],adIndex=0,adHover=false,adTimer=0;
+function safeAdImage(s){return typeof s==="string"&&(/^(?:ads\/[a-f0-9]{64}\.(?:jpg|png|webp)|assets\/fuhei-recruitment\.webp)$/.test(s)||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s))?s:""}
+function normalizeAds(data){
+ if(!data||data.schema!==1||!Array.isArray(data.ads))throw Error("ad format");
+ return data.ads.slice(0,30).filter(a=>a&&typeof a.title==="string"&&a.title.trim()).map(a=>({title:a.title.slice(0,100),subtitle:typeof a.subtitle==="string"?a.subtitle.slice(0,160):"",label:typeof a.label==="string"?a.label.slice(0,40):"",description:typeof a.description==="string"?a.description.slice(0,500):"",image:safeAdImage(a.image)}));
+}
+function renderAd(){
+ const slot=document.querySelector(".recruitment");
+ if(!slot)return;
+ slot.hidden=!ads.length;document.body.classList.toggle("no-ads",!ads.length);
+ if(!ads.length)return;
+ adIndex=(adIndex+ads.length)%ads.length;
+ const a=ads[adIndex],out=$("adContent");out.replaceChildren();$("adLabel").textContent=a.label; $("adLabel").hidden=!a.label;
+ const title=el("h2","",a.title);out.append(title);
+ if(a.subtitle)out.append(el("p","recruit-sub",a.subtitle));
+ if(a.image){
+  const poster=btn("","poster-button",()=>openViewer([a.image],0,a.title+" · 广告图片"));poster.setAttribute("aria-label","查看 "+a.title+" 图片");
+  const img=el("img","");img.src=a.image;img.alt=a.title;img.loading="lazy";
+  img.addEventListener("error",()=>{poster.hidden=true;out.append(el("p","hint","图片暂时无法加载。"))});
+  poster.append(img,el("span","poster-zoom","放大查看 ↗"));out.append(poster);
+ }
+ if(a.description)out.append(el("p","ad-description",a.description));
+ $("adControls").hidden=ads.length<=1;$("adCount").textContent=(adIndex+1)+" / "+ads.length;
+ out.classList.remove("ad-enter");void out.offsetWidth;out.classList.add("ad-enter");
+}
+function nextAd(delta){if(ads.length<2)return;adIndex=(adIndex+delta+ads.length)%ads.length;renderAd()}
+function startAdTimer(){
+ if(adTimer)clearInterval(adTimer);
+ adTimer=setInterval(()=>{if(ads.length>1&&!adHover&&!document.hidden&&enabled()&&(activeRoute==="home"||activeRoute==="archive")&&!document.querySelector("dialog[open]"))nextAd(1)},8000);
+}
+async function loadAds(){
+ try{
+  const res=await fetch("ads.json?t="+Date.now(),{cache:"no-store"});
+  ads=res.status===404?[defaultAd]:normalizeAds(res.ok?await res.json():null);
+ }catch(_){ads=[]}
+ adIndex=0;renderAd();startAdTimer();
+}
+$("adPrev").addEventListener("click",()=>{nextAd(-1);startAdTimer()});
+$("adNext").addEventListener("click",()=>{nextAd(1);startAdTimer()});
+const adSlot=document.querySelector(".recruitment");
+adSlot?.addEventListener("pointerenter",()=>{adHover=true});
+adSlot?.addEventListener("pointerleave",()=>{adHover=false;startAdTimer()});
+adSlot?.addEventListener("focusin",()=>{adHover=true});
+adSlot?.addEventListener("focusout",e=>{if(!adSlot.contains(e.relatedTarget)){adHover=false;startAdTimer()}});
 // Separate hash-based pages: navigable, shareable links work on Pages and offline.
 const routes={home:"首页",archive:"风险查询",notice:"声明须知",appeal:"申诉纠错"};
 const aliases={top:"home",about:"notice"};
@@ -174,6 +220,7 @@ function commitRoute(name,initial=false){
  const ad=document.querySelector(".recruitment");
  if(ad&&name==="archive")$("archiveAd").append(ad);
  if(ad&&name==="home")$("homeAd").append(ad);
+ adHover=false;
  document.title=routes[name]+" · 江湖黑簿";
  if(name==="home")resizeHero();else if(name!=="archive")quickFocus=false;
  window.scrollTo({top:0,behavior:"instant"});
@@ -282,4 +329,4 @@ window.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&enabled())
 window.addEventListener("resize",resizeCanvas,{passive:true});
 document.addEventListener("visibilitychange",syncMotion);
 motionMedia?.addEventListener?.("change",syncMotion);fine?.addEventListener?.("change",syncMotion);
-resizeCanvas();syncMotion();applyRoute(routeName(),true);contactUpdate(contactText);firstNotice();load();
+resizeCanvas();syncMotion();applyRoute(routeName(),true);contactUpdate(contactText);firstNotice();load();loadAds();

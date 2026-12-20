@@ -6,8 +6,8 @@
 <meta name="description" content="江湖黑簿，剑网3双梦历史ID交易风险档案。非官方、非营利，仅供风险参考。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>江湖黑簿 · 双梦ID风险档案</title>
-<link rel="stylesheet" href="style.css?v=10">
-<script defer src="app.js?v=10"></script>
+<link rel="stylesheet" href="style.css?v=11">
+<script defer src="app.js?v=11"></script>
 </head>
 <body>
 <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
@@ -30,7 +30,7 @@
 <div class="gateway-grid"><a class="gateway" href="#archive"><span class="gateway-icon" aria-hidden="true">⌕</span><div><h2>风险档案</h2><p>查询、筛选与查看历史记录</p></div><span aria-hidden="true">→</span></a>
 <a class="gateway" href="#notice"><span class="gateway-icon" aria-hidden="true">§</span><div><h2>声明须知</h2><p>了解收录原则与本站立场</p></div><span aria-hidden="true">→</span></a>
 <a class="gateway" href="#appeal"><span class="gateway-icon" aria-hidden="true">↻</span><div><h2>申诉纠错</h2><p>登记事件或申请复核更正</p></div><span aria-hidden="true">→</span></a></div>
-</div><div id="homeAd"><aside class="recruitment" aria-labelledby="recruitTitle"><div class="recruit-card"><div class="recruit-head"><span class="ad-label">帮会招募广告</span><span class="ad-type">双梦 · 恶人</span></div><h2 id="recruitTitle">腹黑 · 亲友帮</h2><p class="recruit-sub">主PVP · 副PVE｜轻松友好</p><button class="poster-button" id="posterButton" type="button" aria-label="放大查看腹黑帮会招募海报"><img id="recruitPoster" src="assets/fuhei-recruitment.webp" alt="双梦恶人腹黑帮会招募海报" width="1199" height="1312"><span class="poster-zoom">放大查看海报 ↗</span></button><p class="recruit-note">招募福利以帮会最新公告为准。广告与档案收录、审核无关。</p></div></aside></div></div></section>
+</div><div id="homeAd"><aside class="recruitment" aria-label="广告轮播" hidden><div class="recruit-card"><div class="recruit-head"><span class="ad-label">广告</span><span class="ad-type" id="adLabel"></span></div><div id="adContent" class="ad-content"></div><div class="ad-controls" id="adControls" hidden><button id="adPrev" class="outline ad-arrow" type="button" aria-label="上一条广告">‹</button><span id="adCount" aria-live="polite"></span><button id="adNext" class="outline ad-arrow" type="button" aria-label="下一条广告">›</button></div><p class="recruit-note">广告与档案收录、审核无关。</p></div></aside></div></div></section>
 <section class="route-page" data-page="archive" id="archive" hidden>
 <div class="page-heading"><div><a class="breadcrumb" href="#home">首页</a><span class="breadcrumb"> / 风险查询</span><h1>风险档案</h1><p>历史事件记录 · 查询所有已公开档案</p></div></div>
 <div class="archive-layout"><section id="archiveContent" class="archive">
