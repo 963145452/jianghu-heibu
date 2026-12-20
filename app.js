@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id), el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
 let records=[], loaded=false;
 const validImage=s=>typeof s==="string" && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const imagePaths=r=>Array.isArray(r.images)?r.images.filter(s=>typeof s==="string"&&/^evidence\/[a-f0-9]{64}\.(jpg|png|webp)$/.test(s)):(validImage(r.evidence)?[r.evidence]:[]);
 const normalize=s=>String(s??"").normalize("NFKC").toLocaleLowerCase().trim();
 const stateClass=s=>({"已审核":"reviewed","争议复核":"review","争议解除":"resolved"}[s]||"");
 function badge(s){return el("span","badge "+stateClass(s),s)}
@@ -10,7 +11,15 @@ function detail(r){
  const d=$("detailContent");d.replaceChildren();
  d.append(badge(r.status),el("p","meta",r.server+" · "+r.date+" · "+r.id+(r.demo?" · 演示数据":"")));
  d.append(el("h3","","历史事件说明"),el("p","",r.status==="争议复核"?"争议细节暂不展示，等待复核。":r.description));
- if(r.status==="已审核" && validImage(r.evidence)){d.append(el("h3","","脱敏凭证"));const im=el("img","evidence");im.src=r.evidence;im.alt="经管理员审核的脱敏凭证";d.append(im)}
+ if(r.status==="已审核" && imagePaths(r).length){
+ d.append(el("h3","","脱敏凭证 · "+imagePaths(r).length+" 张"));
+ const gallery=el("div","evidence-gallery");
+ imagePaths(r).forEach((src,i)=>{
+ const btn=el("button","evidence-tile");btn.type="button";btn.title="点击放大凭证 "+(i+1);
+ const im=el("img","");im.src=src;im.alt="脱敏凭证 "+(i+1);im.loading="lazy";
+ btn.append(im,el("span","meta","凭证 "+(i+1)+" · 点击放大"));btn.addEventListener("click",()=>{btn.classList.toggle("expanded")});gallery.append(btn);
+ });d.append(gallery);
+ }
  d.append(el("p","hint","本记录仅反映历史交易风险，不认定当前持有者存在过错。"));
  $("detail").showModal();
 }
@@ -27,7 +36,7 @@ function render(){
  top.append(left,badge(r.status));card.append(top);
  let summary=r.status==="争议复核"?"争议细节暂不展示，等待复核。":r.description;
  card.append(el("p","",summary.length>100?summary.slice(0,100)+"…":summary));
- const bottom=el("div","bottom");bottom.append(el("span","meta",r.status==="已审核"&&validImage(r.evidence)?"含脱敏凭证":"历史风险参考"));
+ const bottom=el("div","bottom");bottom.append(el("span","meta",r.status==="已审核"&&imagePaths(r).length?"含 "+imagePaths(r).length+" 张脱敏凭证":"历史风险参考"));
  const btn=el("button","linkbtn","查看档案 →");btn.addEventListener("click",()=>detail(r));bottom.append(btn);card.append(bottom);out.append(card);
  }
 }

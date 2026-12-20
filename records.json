@@ -9,8 +9,15 @@
       "date": "2026-12-21",
       "status": "已审核",
       "description": "130元 有购买记录 被1级丐帮占了",
+      "demo": false,
       "evidence": "",
-      "demo": false
+      "images": [
+        "evidence/eeb69c9e3a4ae1b7c4b75dffe4e431ccd6f29b936ab680ab293be19fd13cfd0a.jpg",
+        "evidence/d4728ac95ec5616425827db7d933ac1d6aca52bcebf9155f5a73f7f43fa05f85.jpg",
+        "evidence/1bc576decaf8ac87d78a9eb5fbe9cc2f2a54bad146002ed0f550da477211a09d.jpg",
+        "evidence/19b35b0a4fc2c28384a9e64ba90f76e15d6c59476d37b3bbeec876da2923cf2d.jpg",
+        "evidence/f57a6523db7ccfc27c9145b193fa9aa005ebfabed914e86fc44820268944bcd7.jpg"
+      ]
     }
   ]
 }
