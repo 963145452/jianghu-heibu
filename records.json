@@ -2,8 +2,15 @@
   "schema": 1,
   "contact": "",
   "records": [
-    {"id":"DEMO-001","name":"【虚构示例A】","server":"梦江南","date":"2026-12-20","status":"已审核","description":"演示：双方完成付款后，在改名交接期间出现第三方抢先注册，导致交易未完成。仅用于展示查询功能。","evidence":"","demo":true},
-    {"id":"DEMO-002","name":"【虚构示例B】","server":"梦江南","date":"2026-12-19","status":"争议复核","description":"演示：等待审核复核。","evidence":"","demo":true},
-    {"id":"DEMO-003","name":"【虚构示例C】","server":"梦江南","date":"2026-12-18","status":"争议解除","description":"演示：相关争议已经解除，仅示范处理状态。","evidence":"","demo":true}
+    {
+      "id": "JH-4E29CDDF05C1",
+      "name": "张元英",
+      "server": "梦江南",
+      "date": "2026-12-21",
+      "status": "已审核",
+      "description": "130元 有购买记录 被1级丐帮占了",
+      "evidence": "",
+      "demo": false
+    }
   ]
 }
