@@ -182,6 +182,115 @@
         "evidence/4610e5690fe5e911d3ac9cdbbff58db7b5940c77a8892ffae2c97ad89f9c9bfa.jpg",
         "evidence/53d621613eb9cc6b14e86ca8f34927d4442cff92c81de154b1b3043f773af898.jpg"
       ]
+    },
+    {
+      "id": "JH-D1C0E31F4DE1",
+      "name": "剑仙",
+      "server": "梦江南",
+      "date": "2026-12-15",
+      "status": "已审核",
+      "description": "卖家提供删除角色 买家找了代占 被1级纯阳蹲走",
+      "demo": false,
+      "evidence": "",
+      "images": [
+        "evidence/2ea15e1e8e51b72b9a58f23e49a14169448c22037f11a33257fd0e86648d1bd1.jpg",
+        "evidence/e2ef43db53d9fafaf18d298bda422b6fcac58326cf0e5ccf66ef25874774a5df.jpg",
+        "evidence/83dfe6e54dc8e1a626f1abbcac2b52d39367d1dbf522eb1017599203bcc35482.jpg",
+        "evidence/a7ce480f268634d72088c14606f14266a1883c05bda358e9a5d691bce0ddb37e.jpg"
+      ]
+    },
+    {
+      "id": "JH-7BF821BDF027",
+      "name": "柠檬",
+      "server": "梦江南",
+      "date": "2026-12-22",
+      "status": "已审核",
+      "description": "400元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "demo": false,
+      "evidence": "",
+      "images": []
+    },
+    {
+      "id": "JH-7C0533FC2527",
+      "name": "糖果",
+      "server": "梦江南",
+      "date": "2026-04-16",
+      "status": "已审核",
+      "description": "代占挂了4个号都没占到",
+      "demo": false,
+      "evidence": "",
+      "images": [
+        "evidence/05c0ea9ac5a2a925de0cfb4c40857f48b05b62a00a74c92771ccdefb450386cf.jpg",
+        "evidence/d9510ce60f421503c8b000b235dfcd7eba86fa67a9ae807d2dd0eeefab531a48.jpg",
+        "evidence/23cae986d73f68f32d56f4f925258120703998d645e9d1c6cc892d83de5b1037.jpg"
+      ]
+    },
+    {
+      "id": "JH-DE7A87851312",
+      "name": "丸丸",
+      "server": "梦江南",
+      "date": "2025-07-27",
+      "status": "已审核",
+      "description": "200元 购买后被蹲走",
+      "demo": false,
+      "evidence": "",
+      "images": [
+        "evidence/fb52a6c40d937d04e70220a4954c2e6bfbc646290fe05fb8bb2382f20ddb1ad1.jpg"
+      ]
+    },
+    {
+      "id": "JH-DFDF6EE2DCB2",
+      "name": "小芝",
+      "server": "梦江南",
+      "date": "2026-03-10",
+      "status": "已审核",
+      "description": "购买后被蹲走",
+      "demo": false,
+      "evidence": "",
+      "images": [
+        "evidence/c91746d7b5e7d809053ac07c87c2519b33d0a1e51b7e5a69839aa94e74c26440.jpg"
+      ]
+    },
+    {
+      "id": "JH-771DB1441DB2",
+      "name": "秋秋",
+      "server": "梦江南",
+      "date": "2025-11-05",
+      "status": "已审核",
+      "description": "购买后被蹲走",
+      "demo": false,
+      "evidence": "",
+      "images": [
+        "evidence/fa8037774ccf568325c1d2b8e44677c2ff0abc1985444cca0522c16227574745.jpg",
+        "evidence/f23e1599b57e9834ad7f4f39add516cd0eeb07a6c70159fcf9d21c298816130e.jpg"
+      ]
+    },
+    {
+      "id": "JH-A259EB2EA4D1",
+      "name": "九九",
+      "server": "梦江南",
+      "date": "2026-07-08",
+      "status": "已审核",
+      "description": "购买后被蹲走",
+      "demo": false,
+      "evidence": "",
+      "images": [
+        "evidence/8139b0fb2466f105374892e8494a84035d2eadee08fea1e925f7122f39607646.jpg",
+        "evidence/5a5947a6b52a7cb020a765379708c4e21dc8a08d459a02c12791b77f047a1711.jpg"
+      ]
+    },
+    {
+      "id": "JH-BC6278661929",
+      "name": "之之",
+      "server": "梦江南",
+      "date": "2026-11-08",
+      "status": "已审核",
+      "description": "购买后被蹲走",
+      "demo": false,
+      "evidence": "",
+      "images": [
+        "evidence/8a46b26e4721d5f51ee7e29f795a4ad0f221c53b4206e225ddfb8b5f5602052c.jpg"
+      ]
     }
   ]
 }
