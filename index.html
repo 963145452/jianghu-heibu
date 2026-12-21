@@ -7,13 +7,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>江湖黑簿 · 双梦ID风险档案</title>
 <link rel="stylesheet" href="style.css?v=11">
-<script defer src="app.js?v=13"></script>
+<link rel="stylesheet" href="naming.css?v=2">
+<script defer src="name-engine.js?v=1"></script>
+<script defer src="naming-page.js?v=2"></script>
+<script defer src="app.js?v=14"></script>
 </head>
 <body>
 <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 <canvas id="pointerCanvas" class="pointer-canvas" aria-hidden="true"></canvas>
 
-<header class="top"><div class="wrap nav"><a class="brand" href="#home"><span class="seal"><span>江湖</span><span>黑簿</span></span><span>江湖黑簿<small>双梦 ID 风险档案</small></span></a><nav aria-label="站点导航"><a href="#home" data-route-link="home">首页</a><a href="#archive" data-route-link="archive">风险查询</a><a href="naming.html">起ID小助手</a><a href="#notice" data-route-link="notice">声明须知</a><a href="#appeal" data-route-link="appeal">申诉纠错</a></nav><button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" title="开启或关闭动态特效">特效：开启</button></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="#home"><span class="seal"><span>江湖</span><span>黑簿</span></span><span>江湖黑簿<small>双梦 ID 风险档案</small></span></a><nav aria-label="站点导航"><a href="#home" data-route-link="home">首页</a><a href="#archive" data-route-link="archive">风险查询</a><a href="#naming" data-route-link="naming">起ID小助手</a><a href="#notice" data-route-link="notice">声明须知</a><a href="#appeal" data-route-link="appeal">申诉纠错</a></nav><button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" title="开启或关闭动态特效">特效：开启</button></div></header>
 <main id="top" class="wrap portal-main">
 <section class="route-page" data-page="home" id="home" aria-labelledby="homeTitle">
 <section class="hero">
@@ -57,6 +60,25 @@
 <div class="page-heading"><div><a class="breadcrumb" href="#home">首页</a><span class="breadcrumb"> / 申诉纠错</span><h1>申诉纠错</h1><p>核实历史风险事件 · 支持复核、更正与撤销</p></div></div>
 <section id="appealContent" class="paper appeal"><div><span class="eyebrow">纠错机制</span><h2>申诉与更正</h2><p>如需登记历史风险事件，或发现记录有误，请通过下列管理员联系渠道提交档案编号、相关说明与脱敏凭证。请勿在公开场合晒出私人资料。</p><div class="contact"><div><span class="contact-label">管理员联系渠道</span><p id="contact">QQ群：双梦ID小超市（963145452）</p></div><div class="contact-actions"><button type="button" id="copyContact" class="outline">复制群号</button><span id="contactFeedback" class="copy-feedback" role="status"></span></div></div><p class="hint">不要求正常持有者证明自己无过错，也不会要求改名或缴费。</p></div></section>
 <section class="paper submission"><h2>登记需要提供的材料</h2><ul><li>完整交易聊天记录</li><li>付款凭证</li><li>ID被抢注相关凭证</li><li>其他补充材料</li></ul><p class="hint">请通过管理员联系渠道提交，公开凭证必须脱敏；无有效凭证的指控不予收录。</p></section>
+</section>
+<section id="naming" class="route-page" data-page="naming" aria-labelledby="ng-title" hidden>
+
+<div class="ng-hero"><div><h1 id="ng-title">取名阁</h1><p>挑一个喜欢的字，给自己取个江湖名字。</p></div><div class="ng-aside"><a class="ng-preview" href="#archive">返回风险查询 →</a><div class="ng-count" id="ng-bankCount"></div></div></div>
+<div class="ng-layout"><section class="ng-panel"><h2>取名条件</h2>
+
+<label class="ng-label">字数</label><div class="ng-chips" id="ng-length"></div>
+<label class="ng-label">风格</label><div class="ng-chips" id="ng-style"></div>
+<label class="ng-label" for="ng-keyword">指定用字（可选）</label><div class="ng-fieldrow"><select class="ng-field" id="ng-position"><option value="any">包含</option><option value="start">开头</option><option value="end">结尾</option></select><input class="ng-field" id="ng-keyword" maxlength="6" placeholder="如：月、棠"></div>
+<label class="ng-label" for="ng-exclude">排除用字（可选）</label><input id="ng-exclude" class="ng-field" maxlength="24" placeholder="如：雪霜">
+<label class="ng-label">词库范围</label><div class="ng-chips" id="ng-quality"></div>
+<label class="ng-check"><input type="checkbox" id="ng-common"> 尽量避开常见生僻字</label>
+<button class="ng-primary" id="ng-generate">生成一批 ID</button>
+<p class="ng-hint">每批最多 24 个；不同批次尽量不重复。默认双字精选；3～6字可手动切换。部分风格只适合短名。</p>
+<div class="ng-sep"></div><p class="ng-hint">生成内容仅供取名参考，不代表游戏内可注册。</p></section>
+<section class="ng-panel"><div class="ng-resultsheader"><h2>刚刚生成</h2><div class="ng-chips"><button class="ng-small" id="ng-copyAll">复制本批</button><button class="ng-small" id="ng-again">换一批</button><button class="ng-small" id="ng-reset">重置去重</button></div></div><p id="ng-info" class="ng-resultinfo" aria-live="polite">正在读取词库和屏蔽名单…</p><div class="ng-report-note"><strong>违规 ID 反馈</strong><span>如生成的 ID 存在敏感、低俗、违规或不当内容，请复制该 ID 并上报管理员，核实后将加入屏蔽名单。QQ群：<b>963145452</b></span><button class="ng-small" id="ng-copyQQ">复制群号</button></div><div class="ng-cards" id="ng-cards"></div>
+<div class="ng-sep"></div><div class="ng-resultsheader"><h2>我的收藏 <span id="ng-favCount"></span></h2><button class="ng-small" id="ng-copyFav">复制收藏</button></div><div class="ng-favrow" id="ng-favorites"></div><p class="ng-hint">收藏保存在当前浏览器，点击收藏中的名字可移除。</p></section></div><div class="ng-footer">江湖黑簿 · 取名阁 &nbsp; | &nbsp; 无需登录。诗词类显示实际出处；组合候选不冒充古诗词原文。</div>
+<div id="ng-toast" class="ng-toast" role="status" hidden></div>
+
 </section></main>
 <footer><div class="wrap foot"><div class="brand"><span class="seal"><span>江湖</span><span>黑簿</span></span><span>江湖黑簿<small>江湖有名，交易有据。</small></span></div><p>非官方 · 非营利 · 不提供交易服务<br>本站内容仅用于历史风险参考，不针对任何正常玩家。<br><a href="#appeal">QQ群：双梦ID小超市（963145452）</a></p><button id="footerTop" class="footer-top" type="button">返回顶部 ↑</button></div></footer>
 <button id="backTop" type="button" class="back-top" aria-label="返回顶部" hidden>↑<span>顶部</span></button>

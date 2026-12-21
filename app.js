@@ -221,7 +221,7 @@ document.addEventListener("visibilitychange",()=>{
  startAdTimer();
 });
 // Separate hash-based pages: navigable, shareable links work on Pages and offline.
-const routes={home:"首页",archive:"风险查询",notice:"声明须知",appeal:"申诉纠错"};
+const routes={home:"首页",archive:"风险查询",naming:"起ID小助手",notice:"声明须知",appeal:"申诉纠错"};
 const aliases={top:"home",about:"notice"};
 let activeRoute="",motionEnabled=true;
 const motionMedia=window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -244,6 +244,7 @@ function commitRoute(name,initial=false){
  adHover=!!window.matchMedia?.("(any-hover: hover)")?.matches&&!!ad?.matches(":hover");
  startAdTimer();
  document.title=routes[name]+" · 江湖黑簿";
+ if(name==="naming")window.JianghuNaming?.open();
  if(name==="home")resizeHero();else if(name!=="archive")quickFocus=false;
  window.scrollTo({top:0,behavior:"instant"});
  if(!initial){const panel=$(name);panel?.setAttribute("tabindex","-1");if(quickFocus&&name==="archive"){$("search").focus({preventScroll:true});quickFocus=false}else panel?.focus({preventScroll:true})}

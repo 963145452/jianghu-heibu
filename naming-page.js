@@ -1,10 +1,10 @@
 /* Public naming page: separate exact-ID exclusions, fresh on every batch. */
 (async()=>{
- const $=id=>document.getElementById(id),state={style:'all',length:'2',quality:'picked'};
+ const $=id=>document.getElementById("ng-"+id),state={style:'all',length:'2',quality:'picked'};
  let bank,seen=new Set(),lastKey='',lastItems=[],timer,favorites=[],busy=false;
  const offline=!!$('bank');
  const STORAGE='jianghu-naming-fav-v1';
- function el(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+ function el(tag,text,cls){let n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls.split(/\s+/).map(c=>"ng-"+c).join(" ");return n;}
  function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1800);}
  async function copy(s,success="已复制"){if(!s)return toast('暂无可复制的内容');try{await navigator.clipboard.writeText(s);}catch{let t=el('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();if(!ok)return toast('请手动选中文字复制');}toast(success);}
  function disable(value){busy=value;for(const id of ['generate','again','reset','copyAll','copyFav'])$(id).disabled=value;}
@@ -14,9 +14,9 @@
  function saveFavorites(){try{localStorage.setItem(STORAGE,JSON.stringify(favorites))}catch{}}
  function safe(name){return bank&&bank.policy&&NameEngine.safeName(name,bank.policy);}
  function purgeFavorites(){favorites=favorites.filter(s=>s.split(' / ').length<=2&&s.split(' / ').every(safe));saveFavorites();renderFav();}
- function setup(id,choices){let container=$(id);container.replaceChildren();for(const [value,label] of choices){const b=el('button',label,'chip'+(state[id]===value?' on':''));b.type='button';b.dataset.value=value;b.setAttribute('aria-pressed',String(state[id]===value));b.onclick=()=>{state[id]=value;for(const c of container.children){c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',String(c===b));}};container.append(b);}}
+ function setup(id,choices){let container=$(id);container.replaceChildren();for(const [value,label] of choices){const b=el('button',label,'chip'+(state[id]===value?' on':''));b.type='button';b.dataset.value=value;b.setAttribute('aria-pressed',String(state[id]===value));b.onclick=()=>{state[id]=value;for(const c of container.children){c.classList.toggle('ng-on',c===b);c.setAttribute('aria-pressed',String(c===b));}};container.append(b);}}
  function query(){return{...state,key:$('keyword').value,exclude:$('exclude').value,position:$('position').value,common:$('common').checked};}
- function toggle(name){if(!safe(name))return;if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else{if(favorites.length>=1000)return toast('收藏已满');favorites.push(name)}saveFavorites();renderFav();for(const b of document.querySelectorAll('[data-favorite]')){b.classList.toggle('saved',favorites.includes(b.dataset.favorite));b.textContent=favorites.includes(b.dataset.favorite)?'已收藏':'收藏';}}
+ function toggle(name){if(!safe(name))return;if(favorites.includes(name))favorites=favorites.filter(x=>x!==name);else{if(favorites.length>=1000)return toast('收藏已满');favorites.push(name)}saveFavorites();renderFav();for(const b of document.querySelectorAll('[data-favorite]')){b.classList.toggle('ng-saved',favorites.includes(b.dataset.favorite));b.textContent=favorites.includes(b.dataset.favorite)?'已收藏':'收藏';}}
  function renderFav(){$('favCount').textContent='· '+favorites.length;$('favorites').replaceChildren();if(!favorites.length){$('favorites').append(el('span','还没有收藏。','hint'));return;}for(const name of favorites){let b=el('button',name+' ×');b.onclick=()=>{favorites=favorites.filter(x=>x!==name);saveFavorites();renderFav()};$('favorites').append(b);}}
  function card(entry){let name=entry.name,n=el('article',undefined,'namecard');n.append(el('span',entry.style+' · '+(entry.kind==='picked'?'精选':'规则组合'),'styletag'),el('div',name,'name'));if(entry.style==='诗词'&&bank.poetry[name]){let p=bank.poetry[name][0];n.append(el('div',p.author+'《'+p.title+'》 · '+p.line,'source'))}
  let actions=el('div',undefined,'actions'),c=el('button','复制'),f=el('button',favorites.includes(name)?'已收藏':'收藏',favorites.includes(name)?'saved':''),r=el('button','上报','report');
@@ -53,5 +53,16 @@
   }catch(e){bank=null;$('info').textContent='词库加载失败，请点击生成重试。';disable(false);return;}
   disable(false);await generate();
  }
- await init();
+ async function refreshExisting(){
+  if(busy)return;
+  disable(true);
+  try{
+   bank.policy=await readPolicy();purgeFavorites();updateCount();
+   lastItems=lastItems.filter(x=>safe(x.name));
+   $('cards').replaceChildren(...lastItems.map(card));
+   $('info').textContent=lastItems.length?'本批 '+lastItems.length+' 项 · 已更新屏蔽名单':'请点击生成一批 ID 获取候选。';
+  }catch(e){bank.policy=null;lastItems=[];$('cards').replaceChildren();$('favorites').replaceChildren();$('favCount').textContent='';$('info').textContent='暂时无法读取屏蔽名单，请重试。';}
+  finally{disable(false);}
+ }
+ window.JianghuNaming={open(){return bank?refreshExisting():init();}};
 })();
