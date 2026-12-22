@@ -11,6 +11,8 @@
       "description": "130元 有购买记录 被1级丐帮占了",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "",
       "images": [
         "evidence/f57a6523db7ccfc27c9145b193fa9aa005ebfabed914e86fc44820268944bcd7.jpg",
         "evidence/fda984a6b60252cbcaba87af67fe4006b3dda5e21e1b8fe9a9b54e0b945e9d06.jpg",
@@ -25,9 +27,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "600元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "600元 时间久远无交易凭证 部分聊天记录及仅卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -36,9 +40,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "400元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "400元 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -47,9 +53,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "600元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "600元 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -58,9 +66,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "400 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "400 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -69,9 +79,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "200左右 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "200左右 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -80,9 +92,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "200元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "200元 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -91,9 +105,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "200元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "200元 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -102,9 +118,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "350元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "350元 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -113,9 +131,11 @@
       "server": "梦江南",
       "date": "2026-12-21",
       "status": "已审核",
-      "description": "120元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "120元 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -127,6 +147,8 @@
       "description": "120元 飞了两轮 时间久 无转账记录仅聊天记录 有争议请联系",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": [
         "evidence/a72daf7a58c2ebb075ded2730b2314e4be15a57eef7ea21208cea110e5182d80.jpg",
         "evidence/990663afa1cbd62bb9b6ad3880744465ebeb1b2dcbda068eb5310435ba149c2e.jpg"
@@ -141,6 +163,8 @@
       "description": "300+60元 一年前VX转账记录查不了 聊天记录完整 有争议请联系",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "转账记录缺失",
       "images": [
         "evidence/5d883322162c5ce5245f7bc4a2509823e8287a4733245e2034b423d9a5a21079.jpg",
         "evidence/106ac67d40b4940b598cf2ba6f95de98a0f10756d1cb1a6a843ac2bbb16a3456.jpg",
@@ -161,6 +185,8 @@
       "description": "200元 完整购买记录并且找了代占 被抢注",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "",
       "images": [
         "evidence/97070ae59da04913993f8857f0b111b4db0625cdab538a81da1a8185f72d7fe2.jpg",
         "evidence/97ecfad1a29e9c4858ecd0b8958124070bcdd88a0df0c855acc83d796be67908.jpg",
@@ -176,6 +202,8 @@
       "description": "卖家登记 聊天记录完整 买家没占到",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "",
       "images": [
         "evidence/4f751ff0beee13ad23bfd73a925975f8b1f1d75464def84005302db067ae843d.jpg",
         "evidence/72a08880ac53fe132d82aa73ea08c3c02f6ecc771563007eac26ca0d7e5974c6.jpg",
@@ -192,6 +220,8 @@
       "description": "卖家提供删除角色 买家找了代占 被1级纯阳蹲走",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "",
       "images": [
         "evidence/2ea15e1e8e51b72b9a58f23e49a14169448c22037f11a33257fd0e86648d1bd1.jpg",
         "evidence/e2ef43db53d9fafaf18d298bda422b6fcac58326cf0e5ccf66ef25874774a5df.jpg",
@@ -205,9 +235,11 @@
       "server": "梦江南",
       "date": "2026-12-22",
       "status": "已审核",
-      "description": "400元 时间久远无交易凭证 仅卖家人证 撤销需对峙",
+      "description": "400元 时间久远无交易凭证 部分聊天记录及卖家人证 撤销需对峙",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": []
     },
     {
@@ -219,6 +251,8 @@
       "description": "代占挂了4个号都没占到",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "时间久远无交易凭证聊天记录完整并体现二维码",
       "images": [
         "evidence/05c0ea9ac5a2a925de0cfb4c40857f48b05b62a00a74c92771ccdefb450386cf.jpg",
         "evidence/d9510ce60f421503c8b000b235dfcd7eba86fa67a9ae807d2dd0eeefab531a48.jpg",
@@ -234,6 +268,8 @@
       "description": "200元 购买后被蹲走",
       "demo": false,
       "evidence": "",
+      "evidence_level": "未分级（历史档案）",
+      "evidence_note": "",
       "images": [
         "evidence/fb52a6c40d937d04e70220a4954c2e6bfbc646290fe05fb8bb2382f20ddb1ad1.jpg"
       ]
@@ -247,6 +283,8 @@
       "description": "购买后被蹲走",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "时间久远无交易凭证 聊天记录相对完整",
       "images": [
         "evidence/c91746d7b5e7d809053ac07c87c2519b33d0a1e51b7e5a69839aa94e74c26440.jpg"
       ]
@@ -260,6 +298,8 @@
       "description": "购买后被蹲走",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "时间久远无交易凭证聊天记录二维码体现相对完整",
       "images": [
         "evidence/fa8037774ccf568325c1d2b8e44677c2ff0abc1985444cca0522c16227574745.jpg",
         "evidence/f23e1599b57e9834ad7f4f39add516cd0eeb07a6c70159fcf9d21c298816130e.jpg"
@@ -274,6 +314,8 @@
       "description": "购买后被蹲走",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "时间久远无交易凭证聊天记录相对完整",
       "images": [
         "evidence/8139b0fb2466f105374892e8494a84035d2eadee08fea1e925f7122f39607646.jpg",
         "evidence/5a5947a6b52a7cb020a765379708c4e21dc8a08d459a02c12791b77f047a1711.jpg"
@@ -288,6 +330,8 @@
       "description": "购买后被蹲走",
       "demo": false,
       "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "时间久远无交易凭证",
       "images": [
         "evidence/8a46b26e4721d5f51ee7e29f795a4ad0f221c53b4206e225ddfb8b5f5602052c.jpg"
       ]
