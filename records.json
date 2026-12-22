@@ -363,8 +363,8 @@
       "description": "有购买记录 转服双人挂 被“16级唐门”蹲走",
       "demo": false,
       "evidence": "",
-      "evidence_level": "证据充分",
-      "evidence_note": "有购买记录及部分聊天记录及目前ID仍被小号占着 认定证据充分",
+      "evidence_level": "证据有限",
+      "evidence_note": "部分聊天记录及目前ID仍被小号占着 购买记录太久了没了",
       "images": [
         "evidence/c7715b60d3471848fafb1559aa807ed9f087e73c04d997bbaa35199fab253de6.jpg",
         "evidence/1bdc30f0ee78bbb3d8658630cf719e93e218be0caa26df5f28732c660c939b3d.jpg"
@@ -401,6 +401,64 @@
       "evidence_note": "单张聊天截图 缺少完整记录及转账记录",
       "images": [
         "evidence/c79b7b16de5577c2ec6e3ee4ca2167f1c6411f0eeb9fdc7b9e4775ea157fcc15.jpg"
+      ]
+    },
+    {
+      "id": "JH-5A4EAF8F5AEA",
+      "name": "娇宠",
+      "server": "梦江南",
+      "date": "2025-08-10",
+      "status": "已审核",
+      "description": "购买后 转服记着cd被蹲",
+      "demo": false,
+      "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "时间久无转账记录但聊天记录充分 转账二维码体现",
+      "images": [
+        "evidence/99cfce003eeea501d9f64e031567670b7cfd35ba57609673f5fc2181cc56733c.jpg",
+        "evidence/55ca27d8f4d56d2255537b76598715cb792e1b75e82fcad01059e90f6dc84bd6.jpg",
+        "evidence/45b7bb30b7e17195d7d46dc2a12d4834d9ee082c5c901144d8a80b3b7d1d6b87.jpg",
+        "evidence/59ded172606435b1063dd169aa9580e790e920a7a61f10f123e55020c18bc047.jpg",
+        "evidence/d85b2c82475d47e61c9dbf1afb5f1b1dfe51cf1e0205df0ba22a715dde9eb0c7.jpg",
+        "evidence/0a5e32dc4090743e8b4807ccdbe4361c47e928b9b3e5ba1682d9b1f3c6a58c1d.jpg",
+        "evidence/62faf9194fe3fc445d8062570bec643630a7e76377693c33c8c8fd510273d2a4.jpg"
+      ]
+    },
+    {
+      "id": "JH-A2CDFE22BB7A",
+      "name": "温迪",
+      "server": "梦江南",
+      "date": "2026-12-22",
+      "status": "已审核",
+      "description": "240元 购买后删除角色 被药宗小号恶意蹲走",
+      "demo": false,
+      "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "",
+      "images": [
+        "evidence/c03c0e3ff59d34f26b727f1865acc767d90788f450630e660ba0092a49b87021.jpg",
+        "evidence/68223ac0628c402cb81a2459c24280fb40bbb1640fab79bc7168ae5e390a671c.jpg",
+        "evidence/4cc0ba03d06eba9fb150622f22fa0937c81b3084e775433dcb59f38d665684c2.jpg",
+        "evidence/afee57edfc15ed46e9c487b57e57383a208f10e30df0a0b36a190a714635b105.jpg",
+        "evidence/776a97a2f6cbaf2ba65bf7825d68c18c17a8598ec5ab4e48f4718e569aeabbb5.jpg",
+        "evidence/f102bfacccc9615627ce4204ca36610009f521c7a6c1593c645ab1a2c3854080.jpg",
+        "evidence/5e9b82ab9445964b9cc487a7839b341f21aaf3cf4f19418f225bf520f6ece05f.jpg",
+        "evidence/a352798d17e799161ed8299bfea377300b9559f2a58d6f598a71de78a242bd5c.jpg",
+        "evidence/cedb635e2018c1f28b90bc9982ca9f742ca7c9728b4390b4b8e3d329ccd6557c.jpg",
+        "evidence/10119daf462c21fb79ccfebdcdd18d255aa2f954bf23afcea2dbdbe3a2f0233c.jpg",
+        "evidence/ee820a1798b530872a2a52c02cf3c9407ba3676cb4517356756886290b833be6.jpg",
+        "evidence/8a80f3cebf68ebe1a37e9f5e9003d3b0776ca38d418246f127290b7cf04c98ab.jpg",
+        "evidence/93fe6f83cda80136b1f2566fc68da437c69b7695e7efcea80bc3d275a29009c5.jpg",
+        "evidence/db921db75d7a532c62bb6c30b0621036921f6e67f2d4e4af38d17b784785f644.jpg",
+        "evidence/1c54f25c8f9250d97e58bcedf2665f325845ab9a0537cade27e0fbf59d0a7477.jpg",
+        "evidence/f9bb6409cdcb47c2a97b07c6173d6df98b3ade524df6cb1e6bf7aea3558035ea.jpg",
+        "evidence/f63e11a46c688c37298c5ca84c42b7a5e59d73a82e77525b522cb7b61a3822f2.jpg",
+        "evidence/30753123a2714dc743224b58e7d71a0649ffe95e86d83f6ed102319a97bba7cb.jpg",
+        "evidence/2b6f3ff15cb15a7b45575a43db51a815bef0a1d8fd1ac19e1647906bbde564f0.jpg",
+        "evidence/5b51d3645af3ba7bae1c951852bb55b069caa712ea5612a8d644f02a976771c4.jpg",
+        "evidence/2aeeaecab8463bbc78559afe3c29668c7515041d27be4c880b1213e7a237d8ce.jpg",
+        "evidence/b650106875ec689d0090ae7009082ce8b9c0baaa35348edb435377c70ab2609e.jpg",
+        "evidence/d8e9f5ddbce738a308d4fe2cd0b394b2288df0e8972c2e0a45197331dc6d78e9.jpg"
       ]
     }
   ]
