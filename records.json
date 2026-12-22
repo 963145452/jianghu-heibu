@@ -268,8 +268,8 @@
       "description": "200元 购买后被蹲走",
       "demo": false,
       "evidence": "",
-      "evidence_level": "未分级（历史档案）",
-      "evidence_note": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "仅单张购买时联络截图，无交易凭证",
       "images": [
         "evidence/fb52a6c40d937d04e70220a4954c2e6bfbc646290fe05fb8bb2382f20ddb1ad1.jpg"
       ]
@@ -340,7 +340,7 @@
       "id": "JH-D08505F52BB8",
       "name": "卷卷",
       "server": "梦江南",
-      "date": "2026-12-22",
+      "date": "2026-11-09",
       "status": "已审核",
       "description": "260元 证据充分 被恶意抢占",
       "demo": false,
@@ -352,6 +352,55 @@
         "evidence/0ec1492a8783d3c862266c23f0969a689ef0c0ff4c3a373da54ad9376b428f37.jpg",
         "evidence/a23936d78e71d1a465c4535c642ac2984ddeaff0c2c5715ddf49ba3c01cc824f.jpg",
         "evidence/9b827227a9a90bb3fe6af3a91da62504b232695c410117b7860934a10276ac57.jpg"
+      ]
+    },
+    {
+      "id": "JH-3A10D1B91551",
+      "name": "暗恋",
+      "server": "梦江南",
+      "date": "2026-12-22",
+      "status": "已审核",
+      "description": "有购买记录 转服双人挂 被“16级唐门”蹲走",
+      "demo": false,
+      "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "有购买记录及部分聊天记录及目前ID仍被小号占着 认定证据充分",
+      "images": [
+        "evidence/c7715b60d3471848fafb1559aa807ed9f087e73c04d997bbaa35199fab253de6.jpg",
+        "evidence/1bdc30f0ee78bbb3d8658630cf719e93e218be0caa26df5f28732c660c939b3d.jpg"
+      ]
+    },
+    {
+      "id": "JH-9160372E06F5",
+      "name": "纱纱",
+      "server": "梦江南",
+      "date": "2025-04-17",
+      "status": "已审核",
+      "description": "21年用到-25年，中间有1年领养聊天记录可证明，A回来换了个大号 把之前的账号特意半夜改名后记着时间 三个电脑挂着但被蹲走，此ID至今仍在小号上",
+      "demo": false,
+      "evidence": "",
+      "evidence_level": "证据充分",
+      "evidence_note": "",
+      "images": [
+        "evidence/9f8242ab7bd077e5c5fdab1deb7944b5db423b28ab3e30e20e2bdffc5a14ba1f.jpg",
+        "evidence/c273b825aa45033c00efe8357c333395a50782b24d38d5fae98254adc597c0ce.jpg",
+        "evidence/a174e6d7a8951440861d1d4d84aa5ae41a72eed81e869eae961ecd2ea50fcafc.jpg",
+        "evidence/d313eade8c7616c4d498583dddb5e2f2fa6e303935921411d94605b296c47366.jpg"
+      ]
+    },
+    {
+      "id": "JH-DD3E4DD71DFF",
+      "name": "蓬莱",
+      "server": "梦江南",
+      "date": "2026-05-22",
+      "status": "已审核",
+      "description": "卖家亲友代登记，卖家1k卖出此id 买家未占到",
+      "demo": false,
+      "evidence": "",
+      "evidence_level": "证据有限",
+      "evidence_note": "单张聊天截图 缺少完整记录及转账记录",
+      "images": [
+        "evidence/c79b7b16de5577c2ec6e3ee4ca2167f1c6411f0eeb9fdc7b9e4775ea157fcc15.jpg"
       ]
     }
   ]
