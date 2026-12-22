@@ -6,11 +6,11 @@
 <meta name="description" content="江湖黑簿，剑网3双梦历史ID交易风险档案。非官方、非营利，仅供风险参考。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>江湖黑簿 · 双梦ID风险档案</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="stylesheet" href="naming.css?v=2">
 <script defer src="name-engine.js?v=1"></script>
 <script defer src="naming-page.js?v=2"></script>
-<script defer src="app.js?v=14"></script>
+<script defer src="app.js?v=15"></script>
 </head>
 <body>
 <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
@@ -39,7 +39,7 @@
 <div class="archive-layout"><section id="archiveContent" class="archive">
 <div class="sectionhead"><div><h2>风险档案查询</h2></div><div class="count" id="count" aria-live="polite">正在读取档案…</div></div>
 <div class="stats" aria-label="档案统计"><div><span>正式收录</span><strong id="statTotal">—</strong></div><div><span>已审核</span><strong id="statReviewed">—</strong></div><div><span>争议复核</span><strong id="statReview">—</strong></div><div><span>争议解除</span><strong id="statResolved">—</strong></div></div>
-<div class="filters"><label class="search">⌕ <input id="search" type="search" placeholder="输入游戏ID、档案编号或关键词" autocomplete="off" aria-label="搜索游戏ID、档案编号或关键词"></label><label><span class="sr">服务器</span><select id="server"><option value="">全部服务器</option></select></label><label><span class="sr">记录状态</span><select id="status"><option value="">全部状态</option><option>已审核</option><option>争议复核</option><option>争议解除</option></select></label><button id="reset" class="outline">重置</button></div>
+<div class="filters"><label class="search">⌕ <input id="search" type="search" placeholder="输入游戏ID、档案编号或关键词" autocomplete="off" aria-label="搜索游戏ID、档案编号或关键词"></label><label><span class="sr">服务器</span><select id="server"><option value="">全部服务器</option></select></label><label><span class="sr">记录状态</span><select id="status"><option value="">全部状态</option><option>已审核</option><option>争议复核</option><option>争议解除</option></select></label><label><span class="sr">证据等级</span><select id="evidenceLevel"><option value="">全部证据等级</option><option>证据充分</option><option>证据有限</option><option value="未分级（历史档案）">历史未分级</option></select></label><button id="reset" class="outline">重置</button></div>
 <div id="demo" class="demo" hidden>演示数据 · 以下标注「演示」的记录均为虚构示例，不对应真实玩家。</div>
 <div id="results" aria-live="polite" aria-busy="true" class="results" tabindex="-1"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <nav id="pagination" class="pagination" aria-label="风险档案分页" hidden></nav>
@@ -52,6 +52,8 @@
 <h3>一、建站初衷</h3><p>部分玩家之间客观存在ID交易行为，在达成交易意向或付款后，可能在改名交接过程中被第三方抢先注册，导致原交易不能完成。存在争议的ID也可能再次进入交易圈，使不知情的玩家遭受重复经济损失。本站仅为有查询需求的玩家提供历史记录与风险参考，并非为了推动ID交易。</p>
 <h3>二、关于正常玩家</h3><p>通过游戏正常机制注册、使用可用昵称是正常游戏行为。本站不主张特定ID的优先注册权，不认定正常注册或持有曾涉及历史争议的ID有任何过错。正常玩家无需因本站登记而改名、归还ID、支付费用或承担他人的交易责任。本站反对骚扰、辱骂、围堵、人肉搜索及网络暴力。</p>
 <h3>三、收录及审核</h3><ul><li>仅登记具有相应凭证、与ID交易风险直接相关的历史事件，不收录无有效凭证的指控。</li><li>不公开无关玩家身份信息、联系方式、完整支付凭证等敏感信息；展示的证据须脱敏。</li><li>不受理仅因喜欢某ID、未能抢到ID产生的投诉，不接受恶意举报、私人恩怨或虚假投稿。</li><li>不认定当前ID持有者责任；公开内容不是官方调查结论或法律责任认定。</li></ul>
+<h3>证据等级与历史材料缺失</h3><p>考虑到部分历史事件发生时间较早，原始支付凭证可能无法获取。本站不强制要求每条档案提供完全一致的附件，重点核对交易ID、金额、交易交接及风险事件的时间线是否能够相互印证。仅有收款二维码不代表付款成功；明确收款确认、聊天中的支付截图等可结合其他材料综合审核。</p>
+<div class="evidence-policy"><div><span class="evidence-grade sufficient">证据充分</span><p>主要事实能够由相互印证的材料支持，形成较完整的证据链；不要求每项原始凭证均保留。</p></div><div><span class="evidence-grade limited">证据有限</span><p>部分凭证缺失，但现有材料能够支持主要事实。经人工审核才可公开，并注明缺失材料，不将未证实内容当作事实。</p></div><div><span class="evidence-grade legacy">证据不足</span><p>仅单方描述或零散截图，无法核实主要事实，仅本机留档，不公开。待评估档案同样不公开。</p></div></div><p class="hint">历史档案保留原审核状态，未逐一复核前标注「未分级（历史档案）」，不等同于证据充分。等级仅反映现有材料的充分程度，并非责任认定，也不指向当前ID持有者。</p>
 <h3>四、申诉与纠错</h3><p>游戏ID具有流动性，历史事件可能与当前持有者无关。任何相关玩家均可申请复核；如存在合理争议，管理员应暂停公开争议细节，核实后更正、撤销或删除。</p>
 <h3>五、风险提示</h3><p>本站与剑网3官方、西山居及ID交易商家无关联，不提供交易撮合、担保、中介、估价或资金托管。未收录不代表安全，已收录也不代表当前持有者有过错。请遵守游戏规则、理性消费、谨防受骗。我们无意将小众圈子的交易规则强加于广大剑网3玩家。</p>
 <blockquote>江湖黑簿，记录的是历史风险，而不是给玩家贴上标签。<br>愿江湖少一些欺骗，多一份善意。</blockquote>
@@ -59,7 +61,7 @@
 <section class="route-page" data-page="appeal" id="appeal" hidden>
 <div class="page-heading"><div><a class="breadcrumb" href="#home">首页</a><span class="breadcrumb"> / 申诉纠错</span><h1>申诉纠错</h1><p>核实历史风险事件 · 支持复核、更正与撤销</p></div></div>
 <section id="appealContent" class="paper appeal"><div><span class="eyebrow">纠错机制</span><h2>申诉与更正</h2><p>如需登记历史风险事件，或发现记录有误，请通过下列管理员联系渠道提交档案编号、相关说明与脱敏凭证。请勿在公开场合晒出私人资料。</p><div class="contact"><div><span class="contact-label">管理员联系渠道</span><p id="contact">QQ群：双梦ID小超市（963145452）</p></div><div class="contact-actions"><button type="button" id="copyContact" class="outline">复制群号</button><span id="contactFeedback" class="copy-feedback" role="status"></span></div></div><p class="hint">不要求正常持有者证明自己无过错，也不会要求改名或缴费。</p></div></section>
-<section class="paper submission"><h2>登记需要提供的材料</h2><ul><li>完整交易聊天记录</li><li>付款凭证</li><li>ID被抢注相关凭证</li><li>其他补充材料</li></ul><p class="hint">请通过管理员联系渠道提交，公开凭证必须脱敏；无有效凭证的指控不予收录。</p></section>
+<section class="paper submission"><h2>登记需要提供的材料</h2><ul><li>完整交易聊天记录</li><li>付款凭证；确实无法取得原始凭证时，可提交聊天中的支付截图、明确收款确认等替代材料，并说明缺失情况</li><li>ID被抢注相关凭证</li><li>其他补充材料</li></ul><p class="hint">请通过管理员联系渠道提交，公开凭证必须遮挡个人身份、联系方式、收款二维码及支付敏感信息；无法核实主要事实的档案不公开。</p></section>
 </section>
 <section id="naming" class="route-page" data-page="naming" aria-labelledby="ng-title" hidden>
 

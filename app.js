@@ -8,6 +8,11 @@ const imagePaths=r=>Array.isArray(r.images)?r.images.filter(s=>typeof s==="strin
 const normalize=s=>String(s??"").normalize("NFKC").toLocaleLowerCase().trim();
 const stateClass=s=>({"已审核":"reviewed","争议复核":"review","争议解除":"resolved"}[s]||"");
 const badge=s=>el("span","badge "+stateClass(s),s);
+const publicGrades=["证据充分","证据有限","未分级（历史档案）"];
+const evidenceLevel=r=>r.evidence_level==null||r.evidence_level===""?"未分级（历史档案）":r.evidence_level;
+const gradeBadge=r=>el("span","evidence-grade "+({"证据充分":"sufficient","证据有限":"limited"}[evidenceLevel(r)]||"legacy"),evidenceLevel(r));
+function visibleEvidence(r){return publicGrades.includes(evidenceLevel(r))&&(evidenceLevel(r)!=="证据有限"||r.status!=="已审核"||(typeof r.evidence_note==="string"&&r.evidence_note.trim().length>0))}
+
 function btn(label,cls,fn){const x=el("button",cls,label);x.type="button";x.addEventListener("click",fn);return x}
 function showNotice(){if(!$("noticeDialog").open)$("noticeDialog").showModal()}
 function acceptNotice(){$("noticeDialog").close()}
@@ -50,7 +55,15 @@ function detail(r){
  const d=$("detailContent");d.replaceChildren();
  const line=el("div","detail-meta");
  line.append(badge(r.status),el("span","meta",r.server+" · "+r.date+(r.demo?" · 演示数据":"")),btn("复制游戏ID","copy-link",()=>copyText(r.name,"游戏ID","detailFeedback")));
- const id=el("div","archive-id");id.append(el("span","","档案编号："+r.id),btn("复制编号","outline small",()=>copyText(r.id,"档案编号","detailFeedback")));d.append(line,id);
+ const id=el("div","archive-id");id.append(el("span","","档案编号："+r.id),btn("复制编号","outline small",()=>copyText(r.id,"档案编号","detailFeedback")));if(r.status==="已审核")line.append(gradeBadge(r));
+ d.append(line,id);
+ if(r.status==="已审核"){
+  const level=evidenceLevel(r),note=typeof r.evidence_note==="string"?r.evidence_note.trim().slice(0,300):"";
+  const box=el("div","evidence-assessment");
+  box.append(el("strong","","证据审核 · "+level),el("p","",level==="证据充分"?"管理员根据现有材料认为主要事实能够相互印证，不代表责任认定。":level==="证据有限"?"部分材料缺失；仅供历史风险参考，不应据此认定个人责任。":"历史档案尚未逐一按新标准分级，不等同于证据充分。"));
+  if(note&&level!=="未分级（历史档案）")box.append(el("p","evidence-missing","材料说明："+note));
+  d.append(box);
+ }
  d.append(el("h3","detail-label","历史事件说明"),el("p","description",r.status==="争议复核"?"争议细节暂不展示，等待复核。":r.description));
  const paths=r.status==="已审核"?imagePaths(r):[];
  if(paths.length){
@@ -96,24 +109,24 @@ function renderPager(total){
  add("下一页",page+1,page>=total);
 }
 function resetPage(){page=1;render()}
-function resetFilters(){$("search").value="";$("server").value="";$("status").value="";resetPage()}
+function resetFilters(){$("search").value="";$("server").value="";$("status").value="";$("evidenceLevel").value="";resetPage()}
 function render(){
  if(!loaded)return;
- const q=normalize($("search").value),srv=$("server").value,st=$("status").value;
- const list=records.filter(r=>(!srv||r.server===srv)&&(!st||r.status===st)&&(!q||normalize([r.name,r.id,r.server,r.status,r.status==="争议复核"?"":r.description].join(" ")).includes(q)));
+ const q=normalize($("search").value),srv=$("server").value,st=$("status").value,grade=$("evidenceLevel").value;
+ const list=records.filter(r=>(!srv||r.server===srv)&&(!st||r.status===st)&&(!grade||r.status==="已审核"&&evidenceLevel(r)===grade)&&(!q||normalize([r.name,r.id,r.server,r.status,r.status==="争议复核"?"":r.description].join(" ")).includes(q)));
  const total=Math.max(1,Math.ceil(list.length/PAGE_SIZE));page=Math.min(total,Math.max(1,page));
  const start=(page-1)*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,list.length);
  $("count").textContent="匹配 "+list.length+" 条"+(list.length?" · 显示 "+(start+1)+"–"+end:"")+" · 共 "+records.length+" 条";
  renderPager(total);const out=$("results");out.replaceChildren();out.setAttribute("aria-busy","false");
  if(!list.length){
-  const empty=el("div","empty");empty.append(el("strong","",q||srv||st?"暂无匹配的风险记录":"暂无公开风险档案"),el("p","hint","未收录不代表交易安全。"));
-  if(q||srv||st)empty.append(btn("清除搜索与筛选","outline",resetFilters));out.append(empty);return;
+  const empty=el("div","empty");empty.append(el("strong","",q||srv||st||grade?"暂无匹配的风险记录":"暂无公开风险档案"),el("p","hint","未收录不代表交易安全。"));
+  if(q||srv||st||grade)empty.append(btn("清除搜索与筛选","outline",resetFilters));out.append(empty);return;
  }
  for(const r of list.slice(start,end)){
   const card=el("article","record"),top=el("div","record-top"),left=el("div","record-heading");
   left.append(el("h3","",r.name),el("div","meta",r.server+" · "+r.date+(r.demo?" · 演示":"")));
   top.append(left,badge(r.status));card.append(top);
-  const idline=el("div","record-id");idline.append(el("span","meta",r.id),btn("复制","copy-link",()=>copyText(r.id,"档案编号")));card.append(idline);
+  const idline=el("div","record-id");idline.append(el("span","meta",r.id),btn("复制","copy-link",()=>copyText(r.id,"档案编号")));if(r.status==="已审核")idline.append(gradeBadge(r));card.append(idline);
   const summary=r.status==="争议复核"?"争议细节暂不展示，等待复核。":r.description;
   card.append(el("p","summary",summary.length>100?summary.slice(0,100)+"…":summary));
   const bottom=el("div","bottom");bottom.append(el("span","meta",r.status==="已审核"&&imagePaths(r).length?"脱敏凭证 · "+imagePaths(r).length+" 张":"历史风险参考"),btn("查看档案 →","linkbtn",()=>detail(r)));card.append(bottom);out.append(card);
@@ -125,7 +138,7 @@ async function load(){
  try{
   const res=await fetch("records.json?t="+Date.now(),{cache:"no-store"});if(!res.ok)throw Error("load");
   const data=await res.json();if(!Array.isArray(data.records))throw Error("format");
-  records=data.records.filter(r=>r&&["id","name","server","date","description","status"].every(k=>typeof r[k]==="string")&&["已审核","争议复核","争议解除"].includes(r.status)).reverse();
+  records=data.records.filter(r=>r&&["id","name","server","date","description","status"].every(k=>typeof r[k]==="string")&&["已审核","争议复核","争议解除"].includes(r.status)&&visibleEvidence(r)).reverse();
   $("demo").hidden=!records.some(r=>r.demo===true);
   if(typeof data.contact==="string"&&data.contact.trim())contactUpdate(data.contact);
   const select=$("server"),old=select.value;select.replaceChildren(el("option","","全部服务器"));select.firstChild.value="";
@@ -139,7 +152,7 @@ async function load(){
 }
 $("acceptNotice").addEventListener("click",acceptNotice);
 $("fullNotice").addEventListener("click",()=>{$("noticeDialog").close();navigateTo("notice")});
-$("search").addEventListener("input",resetPage);$("server").addEventListener("change",resetPage);$("status").addEventListener("change",resetPage);
+$("search").addEventListener("input",resetPage);$("server").addEventListener("change",resetPage);$("status").addEventListener("change",resetPage);$("evidenceLevel").addEventListener("change",resetPage);
 $("reset").addEventListener("click",resetFilters);$("close").addEventListener("click",()=>$("detail").close());
 $("copyContact").addEventListener("click",contactCopy);
 

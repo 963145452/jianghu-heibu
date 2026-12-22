@@ -24,3 +24,13 @@ dialog{background:#fff;color:var(--ink);border:1px solid #e5dfee;border-radius:1
 .ad-enter{animation:adFade .36s ease-out both}
 @keyframes adFade{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
 .no-ads .home-lower,.no-ads .archive-layout{grid-template-columns:1fr}
+
+/* Evidence assessment: separate from archive review status. */
+.evidence-grade{display:inline-block;white-space:nowrap;font-size:11px;font-weight:600;padding:3px 9px;line-height:1.55;border:1px solid #dedce8;border-radius:100px;color:#6c687c;background:#f3f2f6}
+.evidence-grade.sufficient{background:#e8f5ee;border-color:#c8e7d8;color:#347858}
+.evidence-grade.limited{background:#fff3df;border-color:#eed6ac;color:#93621e}
+.evidence-grade.legacy{background:#f0edf7;border-color:#ded7ea;color:#756b85}
+.record-id{flex-wrap:wrap}.record-id .evidence-grade{margin-left:auto}
+.evidence-assessment{padding:13px 16px;margin:14px 0;border:1px solid #e5e2ed;border-radius:12px;background:#f9f8fc;font-size:13px;line-height:1.65}
+.evidence-assessment p{margin:5px 0 0;color:#6b657d}.evidence-assessment .evidence-missing{white-space:pre-wrap;overflow-wrap:anywhere;color:#93621e}
+.evidence-policy{display:grid;gap:10px;margin:14px 0}.evidence-policy>div{padding:12px 15px;border:1px solid #e5e2ed;border-radius:12px;background:#faf9fd}.evidence-policy p{margin:6px 0 0}
